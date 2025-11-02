@@ -136,113 +136,121 @@ void main(void)
 				flag_turn = 1;
 
 				//放置白红黑
-				if(color == WHITE || color == RED || color == BLACK)
+				if(step > 70)
 				{
-					if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
+					if(color == WHITE || color == RED || color == BLACK)
 					{
-						flag_track = 0;
-						Fast_forward(6);
-						stop();
-						back(27);
-						turn_back();
-						flag_track = 1;
-						obj_count++;
-						flag_obj = 0;
-						flag_put_color = 0;
-						flag_test_color = 0;
-						color = 0;
-						record++;
-					}
-				}
-
-				//放置黄色
-				if(color == YELLOW)
-				{
-					if (qtis_color == 32 && color != 0 && flag_put_color == 1)
-					{
-						flag_track = 0;
-						Fast_forward(20);
-						for(turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+						if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
 						{
-						turn_r(1510, 1510);
+							flag_track = 0;
+							Fast_forward(6);
+							stop();
+							back(27);
+							turn_back();
+							flag_track = 1;
+							obj_count++;
+							step = 0;
+							flag_obj = 0;
+							flag_put_color = 0;
+							flag_test_color = 0;
+							color = 0;
+							record++;
 						}
-						stop();
-						back(27);
-						turn_back();
-						flag_track = 1;
-						obj_count++;
-						flag_obj = 0;
-						flag_put_color = 0;
-						flag_test_color = 0;
-						color = 0;
-						record++;
 					}
-					/*防止冲出地图*/
-					if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
-					{
-						flag_track = 0;
-						stop();
-						back(27);
-						turn_back();
-						flag_track = 1;
-						obj_count++;
-						flag_obj = 0;
-						flag_put_color = 0;
-						flag_test_color = 0;
-						color = 0;
-						record++;
-					}
-				}
 
-				//放置蓝色
-				if(color == BLUE)
-				{
-					if (qtis_color == 16 && color != 0 && flag_put_color == 1)
+					//放置黄色
+					if(color == YELLOW)
 					{
-						
-						flag_track = 0;
-						Fast_forward(18);
-						stop();
-						back(27);
-						turn_back();
-						flag_track = 1;
-						obj_count++;
-						flag_obj = 0;
-						flag_put_color = 0;
-						flag_test_color = 0;
-						color = 0;
-						record++;
+						if (qtis_color == 32 && color != 0 && flag_put_color == 1)
+						{
+							flag_track = 0;
+							Fast_forward(20);
+							for(turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+							{
+							turn_r(1510, 1510);
+							}
+							stop();
+							back(27);
+							turn_back();
+							flag_track = 1;
+							obj_count++;
+							step = 0;
+							flag_obj = 0;
+							flag_put_color = 0;
+							flag_test_color = 0;
+							color = 0;
+							record++;
+						}
+						/*防止冲出地图*/
+						if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
+						{
+							flag_track = 0;
+							stop();
+							back(27);
+							turn_back();
+							flag_track = 1;
+							obj_count++;
+							step = 0;
+							flag_obj = 0;
+							flag_put_color = 0;
+							flag_test_color = 0;
+							color = 0;
+							record++;
+						}
 					}
-					/*防止冲出地图*/
-					if (qtis_color == 32 && qtis == 0 && color != 0 && flag_put_color == 1)
-					{
 
-						flag_track = 0;
-						stop();
-						back(27);
-						turn_back();
-						flag_track = 1;
-						obj_count++;
-						flag_obj = 0;
-						flag_put_color = 0;
-						flag_test_color = 0;
-						color = 0;
-						record++;
+					//放置蓝色
+					if(color == BLUE)
+					{
+						if (qtis_color == 16 && color != 0 && flag_put_color == 1)
+						{
+							
+							flag_track = 0;
+							Fast_forward(18);
+							stop();
+							back(27);
+							turn_back();
+							flag_track = 1;
+							obj_count++;
+							step = 0;
+							flag_obj = 0;
+							flag_put_color = 0;
+							flag_test_color = 0;
+							color = 0;
+							record++;
+						}
+						/*防止冲出地图*/
+						if (qtis_color == 32 && qtis == 0 && color != 0 && flag_put_color == 1)
+						{
+
+							flag_track = 0;
+							stop();
+							back(27);
+							turn_back();
+							flag_track = 1;
+							obj_count++;
+							step = 0;
+							flag_obj = 0;
+							flag_put_color = 0;
+							flag_test_color = 0;
+							color = 0;
+							record++;
+						}
 					}
+					
+					/* 4 qtis */
+					// if (qtis == 0)
+					// 	ii++;
+					// if (ii > 2 && qtis == 0 && color != 0)
+					// {
+					// 	back(30);
+					// 	turn_back();
+					// 	obj_count++;
+					// 	flag_test_color = 0;
+					// 	color = 0;
+					// 	ii = 0;
+					// }
 				}
-				
-				/* 4 qtis */
-				// if (qtis == 0)
-				// 	ii++;
-				// if (ii > 2 && qtis == 0 && color != 0)
-				// {
-				// 	back(30);
-				// 	turn_back();
-				// 	obj_count++;
-				// 	flag_test_color = 0;
-				// 	color = 0;
-				// 	ii = 0;
-				// }
 			}
 			else
 			{
@@ -253,19 +261,19 @@ void main(void)
 		}
 
 		//没有物块的路，遇到白点返回
-		// if (record % 2 == 1 && flag_obj == 0)
-		// {
-		// 	if (qtis == 0)
-		// 		ii++;
-		// 	if (ii > 2 && (qtis == 0 || qtis == 10 || qtis == 5 || qtis == 9 || qtis == 11 || qtis == 13))
-		// 	{
-		// 		flag_turn = 1;
-		// 		Fast_forward(65);
-		// 		turn_back();
-		// 		record++;
-		// 		ii = 0;
-		// 	}
-		// }
+		if (record % 2 == 1 && flag_obj == 0)
+		{
+			if (qtis == 0)
+				ii++;
+			if (ii > 2 && (qtis == 0 || qtis == 10 || qtis == 5 || qtis == 9 || qtis == 11 || qtis == 13))
+			{
+				flag_turn = 1;
+				Fast_forward(65);
+				turn_back();
+				record++;
+				ii = 0;
+			}
+		}
 
 		/*把物体间隔放到缓冲区*/
 		if(record % 2 == 0 && record > 0 && flag_obj == 1 && flag_interval == 1)
@@ -289,11 +297,11 @@ void main(void)
 				flag_obj = 0;
 				switch(record)				
 				{
-					case 2:Fast_forward(18);turn_left_90();turn_left_45();break;
-					case 4:Fast_forward(18);turn_left_45();turn_left_90();break;	
-					case 6:Fast_forward(18);turn_back();turn_right_45();break;
-					case 8:Fast_forward(18);turn_left_45();turn_left_90();break;
-					case 10:Fast_forward(18);turn_left_90();break;
+					case 2:Fast_forward(16);turn_left_90();turn_left_45();break;
+					case 4:Fast_forward(16);turn_left_45();turn_left_90();break;	
+					case 6:Fast_forward(16);turn_back();turn_right_45();break;
+					case 8:Fast_forward(16);turn_left_45();turn_left_90();break;
+					case 10:Fast_forward(16);turn_left_90();break;
 				}
 				record++;
 				if (record % 2 == 1 && record > 0)
@@ -683,6 +691,7 @@ void main(void)
 	ii = 0;
 	step = 0;
 
+	flag_turn_r = 1;
 	while(1)
 	{
 		// 循迹
@@ -694,12 +703,12 @@ void main(void)
 		if(flag_turn_r == 1)
 		{
 			turn_r_count = 0;
-			for(i=0; i < 200; i++)		     //利用超声波搜索第五个物块500
+			for(i=0; i < 220; i++)		     //利用超声波搜索第五个物块500
 			{			
 				InitTimer();  //定时器初始化
 				dis = GetSonarDis(); //启动超声波
 				turn_r(1530,1530); //微转动
-				if(dis < 32)
+				if(dis < 34)
 				{
 					turn_r_count = i;
 					if(black_white_count > 5)  //有几次次检测到物块，则前进80步，取下物块。
@@ -716,14 +725,13 @@ void main(void)
 				}
 			}
 
-			if(flag_obj == 0)
+			flag_turn_r = 0;
+			if (flag_obj == 0)
 			{
 				turn_right_90();
 				obj_count = 2;
 				color = 0;
 			}
-
-			flag_turn_r = 0;
 		}
 
 		if (turn_r_count > 55)
@@ -985,7 +993,7 @@ void main(void)
 			}
 		}
 
-		if(obj_count == 2 && step > 185 && color == 0)
+		if(obj_count == 2 && step > 190 && color == 0)
 		{
 			step = 0;
 			stop();
