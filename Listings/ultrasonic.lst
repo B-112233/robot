@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   ULTRASONIC                                                            11/01/2025 17:43:59 PAGE 1   
+C51 COMPILER V9.54   ULTRASONIC                                                            11/04/2025 16:15:04 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE ULTRASONIC
@@ -62,7 +62,7 @@ line level    source
   51   1              TR0 = 0;
   52   1              high = TH0 * 256;
   53   1              low = TL0;
-C51 COMPILER V9.54   ULTRASONIC                                                            11/01/2025 17:43:59 PAGE 2   
+C51 COMPILER V9.54   ULTRASONIC                                                            11/04/2025 16:15:04 PAGE 2   
 
   54   1              dis = (high + low) / 58;
   55   1              return dis;

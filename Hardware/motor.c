@@ -208,7 +208,7 @@ void turn_right_90(void)
 void turn_right_45(void)
 {
 	unsigned char i;
-	for(i=0;i<17;i++)		   //��ת45��
+	for(i=0;i<18;i++)		   //��ת45��
 	{
 		right_moter=1;
 		delay_nus(1560);

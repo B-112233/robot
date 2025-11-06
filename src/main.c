@@ -41,7 +41,7 @@ void main(void)
 		{
 			if(qtis == 15 && flag_turn == 0)					  
 			{
-				Fast_forward(14);
+				Fast_forward(15);
 				step = 0;
 				record++;
 				switch(record)				
@@ -79,13 +79,13 @@ void main(void)
 			for (i = 0; i < 4; i++)
 			{
 				stop();
-				for(k = 0; k < 2; k++)
+				for(k = 0; k < 10; k++)
 				{
 					InitTimer();		 // 定时器初始化
 					dis = GetSonarDis(); // 启动超声波
 				}
 
-				if (dis > 5 && dis < 30)
+				if (dis < 30)
 				{
 					flag_turn_r = 0;
 					flag_obj = 1;
@@ -297,7 +297,7 @@ void main(void)
 				flag_obj = 0;
 				switch(record)				
 				{
-					case 2:Fast_forward(16);turn_left_90();turn_left_45();break;
+					case 2:Fast_forward(17);turn_left_90();turn_left_45();break;
 					case 4:Fast_forward(16);turn_left_45();turn_left_90();break;	
 					case 6:Fast_forward(16);turn_back();turn_right_45();break;
 					case 8:Fast_forward(16);turn_left_45();turn_left_90();break;
@@ -340,7 +340,7 @@ void main(void)
 					case 10:Fast_forward(15);turn_right_90();break;
 				}
 				stop();
-				delay_nms(200);
+				delay_nms(500);
 				break;
 			}
 		}
@@ -397,10 +397,10 @@ void main(void)
 					{
 						flag_track = 0;
 						Fast_forward(20);
-						for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
-						{
-							turn_r(1510, 1510);
-						}
+						// for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+						// {
+						// 	turn_r(1510, 1510);
+						// }
 						stop();
 						back(27);
 						turn_back();
@@ -415,10 +415,10 @@ void main(void)
 					if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
 					{
 						flag_track = 0;
-						for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
-						{
-							turn_r(1510, 1510);
-						}
+						// for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+						// {
+						// 	turn_r(1510, 1510);
+						// }
 						stop();
 						back(27);
 						turn_back();
@@ -436,7 +436,7 @@ void main(void)
 					{
 
 						flag_track = 0;
-						Fast_forward(18);
+						Fast_forward(17);
 						stop();
 						back(27);
 						turn_back();
@@ -471,7 +471,7 @@ void main(void)
 				{
 					case YELLOW:Fast_forward(17);turn_right_90();break;
 					case WHITE:Fast_forward(20);turn_right_45();break;
-					case RED:Fast_forward(15);break;
+					case RED:Fast_forward(20);break;
 					case BLACK:Fast_forward(18);turn_left_45();break;
 					case BLUE:Fast_forward(12);turn_left_90();break;
 				}
@@ -521,6 +521,7 @@ void main(void)
 				flag_back = 0;
 				flag_dis = 0;
 				flag_interval_step = 1;
+				step = 0;
 			}
 
 			//跳过底部十字
@@ -612,7 +613,7 @@ void main(void)
 					{
 
 						flag_track = 0;
-						Fast_forward(18);
+						Fast_forward(17);
 						stop();
 						back(27);
 						turn_back();
@@ -663,7 +664,7 @@ void main(void)
 					{
 						case YELLOW:Fast_forward(18);turn_right_90();break;
 						case WHITE:Fast_forward(20);turn_right_45();break;
-						case RED:Fast_forward(14);break;
+						case RED:Fast_forward(22);break;
 						case BLACK:Fast_forward(18);turn_left_45();break;
 						case BLUE:Fast_forward(15);turn_left_90();break;
 					}
@@ -703,19 +704,21 @@ void main(void)
 		if(flag_turn_r == 1)
 		{
 			turn_r_count = 0;
-			for(i=0; i < 220; i++)		     //利用超声波搜索第五个物块500
-			{			
+			for(i=0; i < 185; i++)		     //利用超声波搜索第五个物块500
+			{
+				flag_track = 0;			
 				InitTimer();  //定时器初始化
 				dis = GetSonarDis(); //启动超声波
-				turn_r(1530,1530); //微转动
-				if(dis < 34)
+				turn_r(1529,1529); //微转动
+				if(dis < 36)
 				{
 					turn_r_count = i;
 					if(black_white_count > 5)  //有几次次检测到物块，则前进80步，取下物块。
 					{
 						turn_r(1540, 1540); // 微转动
 						stop();
-						Fast_forward(15);
+						Fast_forward(60);
+						flag_track = 1;
 						flag_obj = 1;
 						flag_bw_back = 1;
 						black_white_count = 0;
@@ -724,17 +727,19 @@ void main(void)
 					black_white_count++;
 				}
 			}
-
 			flag_turn_r = 0;
+			
 			if (flag_obj == 0)
 			{
-				turn_right_90();
-				obj_count = 2;
+				turn_back();
+				flag_turn_r = 1;
+				//turn_right_90();
+				//obj_count = 2;
 				color = 0;
 			}
 		}
 
-		if (turn_r_count > 55)
+		if (turn_r_count > 75)
 		{
 			flag_left = 1;
 			flag_right = 0;
@@ -815,7 +820,7 @@ void main(void)
 				if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
 				{
 					flag_track = 0;
-					Fast_forward(11);
+					Fast_forward(10);
 					stop();
 					back(30);
 					turn_back();
@@ -962,12 +967,13 @@ void main(void)
 				switch (color)
 				{
 					case YELLOW:Fast_forward(10);break;
-					case WHITE:Fast_forward(18);turn_left_45();break;
+					case WHITE:Fast_forward(20);turn_left_45();break;
 					case RED:Fast_forward(15);turn_left_90();break;
-					case BLACK:Fast_forward(18);turn_left_45();turn_left_90();break;
+					case BLACK:Fast_forward(20);turn_left_45();turn_left_90();break;
 					case BLUE:Fast_forward(12);turn_back();break;
 					default:break;
 				}
+				flag_obj = 0;
 				flag_turn_r = 1;
 				color = 0;
 			}
@@ -993,7 +999,7 @@ void main(void)
 			}
 		}
 
-		if(obj_count == 2 && step > 190 && color == 0)
+		if(obj_count == 2 && step > 186 && color == 0)
 		{
 			step = 0;
 			stop();
