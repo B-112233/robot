@@ -130,16 +130,16 @@ int get_color(void)
 	}
 
 	printf("red=%ld,green=%ld,blue=%ld\n", red, green, blue);
-	if(red <= 35 && green <= 35 && blue <= 35){
+	if(red <= 35 && green <= 35 && blue <= 26){
 		color = BLACK;
 	}
-	else if (red >= 200 && green >= 200 && blue >= 200){
+	else if (red >= 210 && green >= 210 && blue >= 210){
 		color = WHITE;
 	}
-	else if (red >= 150 && green <= 65 && blue <= 65){
+	else if (red >= 150 && green <= 90 && blue <= 90){
 		color = RED;
 	}
-	else if (red >= 200 && green >= 150 && blue <= 100){
+	else if (red >= 200 && green >= 140 && blue <= 150){
 		color = YELLOW;
 	}
 	else

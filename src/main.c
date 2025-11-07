@@ -41,12 +41,12 @@ void main(void)
 		{
 			if(qtis == 15 && flag_turn == 0)					  
 			{
-				Fast_forward(15);
+				Fast_forward(14);
 				step = 0;
 				record++;
 				switch(record)				
 				{
-					case 1:turn_left_90();break;
+					case 1:turn_custom(1440, 1440, 35);break;
 					case 2:turn_right_90();break;
 					case 3:turn_left_45();break;
 					case 4:Fast_forward(2);turn_right_45();break;	
@@ -54,7 +54,7 @@ void main(void)
 					case 6:break;
 					case 7:turn_right_45();break;   	   
 					case 8:Fast_forward(2);turn_left_45();break;
-					case 9:turn_right_90();break;		 
+					case 9:turn_custom(1560, 1560, 33);break;		 
 					case 10:turn_left_90();break;
 				}
 				
@@ -85,7 +85,7 @@ void main(void)
 					dis = GetSonarDis(); // 启动超声波
 				}
 
-				if (dis < 30)
+				if (dis < 36)
 				{
 					flag_turn_r = 0;
 					flag_obj = 1;
@@ -278,9 +278,9 @@ void main(void)
 		/*把物体间隔放到缓冲区*/
 		if(record % 2 == 0 && record > 0 && flag_obj == 1 && flag_interval == 1)
  		{
- 			if(step > (180 - j * 40)) 
+ 			if(step > (160 - j * 34)) 
  			{
- 				back(27);
+ 				back(25);
  				turn_back();
 				flag_obj = 0;
  				step = 0;
@@ -297,9 +297,9 @@ void main(void)
 				flag_obj = 0;
 				switch(record)				
 				{
-					case 2:Fast_forward(17);turn_left_90();turn_left_45();break;
-					case 4:Fast_forward(16);turn_left_45();turn_left_90();break;	
-					case 6:Fast_forward(16);turn_back();turn_right_45();break;
+					case 2:Fast_forward(17);turn_custom(1440, 1440, 34);turn_left_45();break;
+					case 4:Fast_forward(16);turn_left_45();turn_custom(1440, 1440, 34);break;	
+					case 6:Fast_forward(16);turn_back();turn_custom(1560,1560,20);break;
 					case 8:Fast_forward(16);turn_left_45();turn_left_90();break;
 					case 10:Fast_forward(16);turn_left_90();break;
 				}
@@ -320,7 +320,7 @@ void main(void)
 			}
 		}
 
-		if (step > 80 && flag_obj == 0 && flag_interval_step == 1)
+		if (step > 70 && flag_obj == 0 && flag_interval_step == 1)
 		{
 			step = 0;
 			flag_interval_step = 0;
@@ -513,7 +513,8 @@ void main(void)
 			// dis <= 5时判断颜色，获取颜色
 			if(dis < 5 && flag_dis == 1)
 			{
-				Fast_forward(17);
+				flag_track = 0;
+				Fast_forward(12);
 				stop();
 				color = get_color();
 				turn_back();
@@ -522,6 +523,7 @@ void main(void)
 				flag_dis = 0;
 				flag_interval_step = 1;
 				step = 0;
+				flag_track = 1;
 			}
 
 			//跳过底部十字
@@ -713,7 +715,7 @@ void main(void)
 				if(dis < 36)
 				{
 					turn_r_count = i;
-					if(black_white_count > 5)  //有几次次检测到物块，则前进80步，取下物块。
+					if(black_white_count > 7)  //有几次次检测到物块，则前进80步，取下物块。
 					{
 						turn_r(1540, 1540); // 微转动
 						stop();
@@ -774,7 +776,7 @@ void main(void)
 			{
 				Fast_forward(15);
 				turn_right_120();
-				Fast_forward(20);
+				//Fast_forward(20);
 				flag_back = 0;
 				flag_con = 1;
 			}
@@ -782,7 +784,7 @@ void main(void)
 			{
 				Fast_forward(15);
 				turn_left_120();
-				Fast_forward(20);
+				//Fast_forward(20);
 				flag_back = 0;
 				flag_con = 1;
 			}
@@ -999,7 +1001,7 @@ void main(void)
 			}
 		}
 
-		if(obj_count == 2 && step > 186 && color == 0)
+		if(obj_count == 2 && step > 170 && color == 0)
 		{
 			step = 0;
 			stop();
