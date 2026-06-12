@@ -73,33 +73,34 @@ void main(void)
 			}
 		}
 
-		if (flag_turn_r == 1)
-		{
-			turn_r_count = 0;
-			for (i = 0; i < 4; i++)
-			{
-				stop();
-				for(k = 0; k < 10; k++)
-				{
-					InitTimer();		 // 定时器初始化
-					dis = GetSonarDis(); // 启动超声波
-				}
+		//扫描物块
+		// if (flag_turn_r == 1)
+		// {
+		// 	turn_r_count = 0;
+		// 	for (i = 0; i < 4; i++)
+		// 	{
+		// 		stop();
+		// 		for(k = 0; k < 3; k++)
+		// 		{
+		// 			InitTimer();		 // 定时器初始化
+		// 			dis = GetSonarDis(); // 启动超声波
+		// 		}
 
-				if (dis < 36)
-				{
-					flag_turn_r = 0;
-					flag_obj = 1;
-					flag_dis = 1;
-					turn_r_count = i;
-					stop();
-					break;
-				}
-				delay_nms(500);
-				turn_custom(1560, 1560, 17);	 // 微转动
-				//turn_right_45();
-				record += 2;
-			}
-		}
+		// 		if (dis < 36)
+		// 		{
+		// 			flag_turn_r = 0;
+		// 			flag_obj = 1;
+		// 			flag_dis = 1;
+		// 			turn_r_count = i;
+		// 			stop();
+		// 			break;
+		// 		}
+		// 		delay_nms(500);
+		// 		turn_custom(1560, 1560, 17);	 // 微转动
+		// 		//turn_right_45();
+		// 		record += 2;
+		// 	}
+		// }
 
 		if (flag_dis == 1)
 		{
@@ -107,10 +108,10 @@ void main(void)
 			dis = GetSonarDis();
 		}
 
-		if (dis < 5 && flag_dis == 1)
+		if (dis < 7 && flag_dis == 1)
 		{
 			take_obj_count++;
-			Fast_forward(17);
+			Fast_forward(18);
 			stop();
 			if(take_obj_count == 3)
 			{
@@ -278,7 +279,7 @@ void main(void)
 		/*把物体间隔放到缓冲区*/
 		if(record % 2 == 0 && record > 0 && flag_obj == 1 && flag_interval == 1)
  		{
- 			if(step > (160 - j * 34)) 
+ 			if(step > (160 - j * 31)) 
  			{
  				back(25);
  				turn_back();

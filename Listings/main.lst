@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 1   
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
@@ -62,7 +62,7 @@ line level    source
   52   5                                              case 4:Fast_forward(2);turn_right_45();break;   
   53   5                                              case 5:break;
   54   5                                              case 6:break;
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 2   
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 2   
 
   55   5                                              case 7:turn_right_45();break;              
   56   5                                              case 8:Fast_forward(2);turn_left_45();break;
@@ -85,1013 +85,1015 @@ line level    source
   73   4                              }
   74   3                      }
   75   2      
-  76   2                      if (flag_turn_r == 1)
-  77   2                      {
-  78   3                              turn_r_count = 0;
-  79   3                              for (i = 0; i < 4; i++)
-  80   3                              {
-  81   4                                      stop();
-  82   4                                      for(k = 0; k < 10; k++)
-  83   4                                      {
-  84   5                                              InitTimer();             // 定时器初始化
-  85   5                                              dis = GetSonarDis(); // 启动超声波
-  86   5                                      }
-  87   4      
-  88   4                                      if (dis < 36)
-  89   4                                      {
-  90   5                                              flag_turn_r = 0;
-  91   5                                              flag_obj = 1;
-  92   5                                              flag_dis = 1;
-  93   5                                              turn_r_count = i;
-  94   5                                              stop();
-  95   5                                              break;
-  96   5                                      }
-  97   4                                      delay_nms(500);
-  98   4                                      turn_custom(1560, 1560, 17);     // 微转动
-  99   4                                      //turn_right_45();
- 100   4                                      record += 2;
- 101   4                              }
- 102   3                      }
- 103   2      
- 104   2                      if (flag_dis == 1)
- 105   2                      {
- 106   3                              InitTimer(); // 给超声波计时
- 107   3                              dis = GetSonarDis();
- 108   3                      }
- 109   2      
- 110   2                      if (dis < 5 && flag_dis == 1)
- 111   2                      {
- 112   3                              take_obj_count++;
- 113   3                              Fast_forward(17);
- 114   3                              stop();
- 115   3                              if(take_obj_count == 3)
- 116   3                              {
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 3   
+  76   2                      //扫描物块
+  77   2                      // if (flag_turn_r == 1)
+  78   2                      // {
+  79   2                      //      turn_r_count = 0;
+  80   2                      //      for (i = 0; i < 4; i++)
+  81   2                      //      {
+  82   2                      //              stop();
+  83   2                      //              for(k = 0; k < 3; k++)
+  84   2                      //              {
+  85   2                      //                      InitTimer();             // 定时器初始化
+  86   2                      //                      dis = GetSonarDis(); // 启动超声波
+  87   2                      //              }
+  88   2      
+  89   2                      //              if (dis < 36)
+  90   2                      //              {
+  91   2                      //                      flag_turn_r = 0;
+  92   2                      //                      flag_obj = 1;
+  93   2                      //                      flag_dis = 1;
+  94   2                      //                      turn_r_count = i;
+  95   2                      //                      stop();
+  96   2                      //                      break;
+  97   2                      //              }
+  98   2                      //              delay_nms(500);
+  99   2                      //              turn_custom(1560, 1560, 17);     // 微转动
+ 100   2                      //              //turn_right_45();
+ 101   2                      //              record += 2;
+ 102   2                      //      }
+ 103   2                      // }
+ 104   2      
+ 105   2                      if (flag_dis == 1)
+ 106   2                      {
+ 107   3                              InitTimer(); // 给超声波计时
+ 108   3                              dis = GetSonarDis();
+ 109   3                      }
+ 110   2      
+ 111   2                      if (dis < 7 && flag_dis == 1)
+ 112   2                      {
+ 113   3                              take_obj_count++;
+ 114   3                              Fast_forward(18);
+ 115   3                              stop();
+ 116   3                              if(take_obj_count == 3)
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 3   
 
- 117   4                                      record++;
- 118   4                                      flag_turn = 2;
- 119   4                              }
- 120   3                              color = get_color();
- 121   3                              flag_test_color = 1;
- 122   3                              flag_dis = 0;
- 123   3                              flag_obj = 1;
- 124   3                      }
- 125   2      
- 126   2                      /* 放黄、红、蓝物块 */
- 127   2                      if (flag_test_color)
- 128   2                      {
- 129   3                              if ((color == YELLOW && record == 1) ||
- 130   3                                      (color == WHITE && record == 3) ||
- 131   3                                      (color == RED && record == 5) ||
- 132   3                                      (color == BLACK && record == 7) ||
- 133   3                                      (color == BLUE && record == 9))
- 134   3                              {
- 135   4                                      flag_put_color = 1;
- 136   4                                      flag_turn = 1;
- 137   4      
- 138   4                                      //放置白红黑
- 139   4                                      if(step > 70)
- 140   4                                      {
- 141   5                                              if(color == WHITE || color == RED || color == BLACK)
- 142   5                                              {
- 143   6                                                      if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
- 144   6                                                      {
- 145   7                                                              flag_track = 0;
- 146   7                                                              Fast_forward(6);
- 147   7                                                              stop();
- 148   7                                                              back(27);
- 149   7                                                              turn_back();
- 150   7                                                              flag_track = 1;
- 151   7                                                              obj_count++;
- 152   7                                                              step = 0;
- 153   7                                                              flag_obj = 0;
- 154   7                                                              flag_put_color = 0;
- 155   7                                                              flag_test_color = 0;
- 156   7                                                              color = 0;
- 157   7                                                              record++;
- 158   7                                                      }
- 159   6                                              }
- 160   5      
- 161   5                                              //放置黄色
- 162   5                                              if(color == YELLOW)
- 163   5                                              {
- 164   6                                                      if (qtis_color == 32 && color != 0 && flag_put_color == 1)
- 165   6                                                      {
- 166   7                                                              flag_track = 0;
- 167   7                                                              Fast_forward(20);
- 168   7                                                              for(turn_r_i = 0; turn_r_i < 3; turn_r_i++)
- 169   7                                                              {
- 170   8                                                              turn_r(1510, 1510);
- 171   8                                                              }
- 172   7                                                              stop();
- 173   7                                                              back(27);
- 174   7                                                              turn_back();
- 175   7                                                              flag_track = 1;
- 176   7                                                              obj_count++;
- 177   7                                                              step = 0;
- 178   7                                                              flag_obj = 0;
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 4   
+ 117   3                              {
+ 118   4                                      record++;
+ 119   4                                      flag_turn = 2;
+ 120   4                              }
+ 121   3                              color = get_color();
+ 122   3                              flag_test_color = 1;
+ 123   3                              flag_dis = 0;
+ 124   3                              flag_obj = 1;
+ 125   3                      }
+ 126   2      
+ 127   2                      /* 放黄、红、蓝物块 */
+ 128   2                      if (flag_test_color)
+ 129   2                      {
+ 130   3                              if ((color == YELLOW && record == 1) ||
+ 131   3                                      (color == WHITE && record == 3) ||
+ 132   3                                      (color == RED && record == 5) ||
+ 133   3                                      (color == BLACK && record == 7) ||
+ 134   3                                      (color == BLUE && record == 9))
+ 135   3                              {
+ 136   4                                      flag_put_color = 1;
+ 137   4                                      flag_turn = 1;
+ 138   4      
+ 139   4                                      //放置白红黑
+ 140   4                                      if(step > 70)
+ 141   4                                      {
+ 142   5                                              if(color == WHITE || color == RED || color == BLACK)
+ 143   5                                              {
+ 144   6                                                      if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
+ 145   6                                                      {
+ 146   7                                                              flag_track = 0;
+ 147   7                                                              Fast_forward(6);
+ 148   7                                                              stop();
+ 149   7                                                              back(27);
+ 150   7                                                              turn_back();
+ 151   7                                                              flag_track = 1;
+ 152   7                                                              obj_count++;
+ 153   7                                                              step = 0;
+ 154   7                                                              flag_obj = 0;
+ 155   7                                                              flag_put_color = 0;
+ 156   7                                                              flag_test_color = 0;
+ 157   7                                                              color = 0;
+ 158   7                                                              record++;
+ 159   7                                                      }
+ 160   6                                              }
+ 161   5      
+ 162   5                                              //放置黄色
+ 163   5                                              if(color == YELLOW)
+ 164   5                                              {
+ 165   6                                                      if (qtis_color == 32 && color != 0 && flag_put_color == 1)
+ 166   6                                                      {
+ 167   7                                                              flag_track = 0;
+ 168   7                                                              Fast_forward(20);
+ 169   7                                                              for(turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+ 170   7                                                              {
+ 171   8                                                              turn_r(1510, 1510);
+ 172   8                                                              }
+ 173   7                                                              stop();
+ 174   7                                                              back(27);
+ 175   7                                                              turn_back();
+ 176   7                                                              flag_track = 1;
+ 177   7                                                              obj_count++;
+ 178   7                                                              step = 0;
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 4   
 
- 179   7                                                              flag_put_color = 0;
- 180   7                                                              flag_test_color = 0;
- 181   7                                                              color = 0;
- 182   7                                                              record++;
- 183   7                                                      }
- 184   6                                                      /*防止冲出地图*/
- 185   6                                                      if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
- 186   6                                                      {
- 187   7                                                              flag_track = 0;
- 188   7                                                              stop();
- 189   7                                                              back(27);
- 190   7                                                              turn_back();
- 191   7                                                              flag_track = 1;
- 192   7                                                              obj_count++;
- 193   7                                                              step = 0;
- 194   7                                                              flag_obj = 0;
- 195   7                                                              flag_put_color = 0;
- 196   7                                                              flag_test_color = 0;
- 197   7                                                              color = 0;
- 198   7                                                              record++;
- 199   7                                                      }
- 200   6                                              }
- 201   5      
- 202   5                                              //放置蓝色
- 203   5                                              if(color == BLUE)
- 204   5                                              {
- 205   6                                                      if (qtis_color == 16 && color != 0 && flag_put_color == 1)
- 206   6                                                      {
- 207   7                                                              
- 208   7                                                              flag_track = 0;
- 209   7                                                              Fast_forward(18);
- 210   7                                                              stop();
- 211   7                                                              back(27);
- 212   7                                                              turn_back();
- 213   7                                                              flag_track = 1;
- 214   7                                                              obj_count++;
- 215   7                                                              step = 0;
- 216   7                                                              flag_obj = 0;
- 217   7                                                              flag_put_color = 0;
- 218   7                                                              flag_test_color = 0;
- 219   7                                                              color = 0;
- 220   7                                                              record++;
- 221   7                                                      }
- 222   6                                                      /*防止冲出地图*/
- 223   6                                                      if (qtis_color == 32 && qtis == 0 && color != 0 && flag_put_color == 1)
- 224   6                                                      {
- 225   7      
- 226   7                                                              flag_track = 0;
- 227   7                                                              stop();
- 228   7                                                              back(27);
- 229   7                                                              turn_back();
- 230   7                                                              flag_track = 1;
- 231   7                                                              obj_count++;
- 232   7                                                              step = 0;
- 233   7                                                              flag_obj = 0;
- 234   7                                                              flag_put_color = 0;
- 235   7                                                              flag_test_color = 0;
- 236   7                                                              color = 0;
- 237   7                                                              record++;
- 238   7                                                      }
- 239   6                                              }
- 240   5                                              
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 5   
+ 179   7                                                              flag_obj = 0;
+ 180   7                                                              flag_put_color = 0;
+ 181   7                                                              flag_test_color = 0;
+ 182   7                                                              color = 0;
+ 183   7                                                              record++;
+ 184   7                                                      }
+ 185   6                                                      /*防止冲出地图*/
+ 186   6                                                      if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
+ 187   6                                                      {
+ 188   7                                                              flag_track = 0;
+ 189   7                                                              stop();
+ 190   7                                                              back(27);
+ 191   7                                                              turn_back();
+ 192   7                                                              flag_track = 1;
+ 193   7                                                              obj_count++;
+ 194   7                                                              step = 0;
+ 195   7                                                              flag_obj = 0;
+ 196   7                                                              flag_put_color = 0;
+ 197   7                                                              flag_test_color = 0;
+ 198   7                                                              color = 0;
+ 199   7                                                              record++;
+ 200   7                                                      }
+ 201   6                                              }
+ 202   5      
+ 203   5                                              //放置蓝色
+ 204   5                                              if(color == BLUE)
+ 205   5                                              {
+ 206   6                                                      if (qtis_color == 16 && color != 0 && flag_put_color == 1)
+ 207   6                                                      {
+ 208   7                                                              
+ 209   7                                                              flag_track = 0;
+ 210   7                                                              Fast_forward(18);
+ 211   7                                                              stop();
+ 212   7                                                              back(27);
+ 213   7                                                              turn_back();
+ 214   7                                                              flag_track = 1;
+ 215   7                                                              obj_count++;
+ 216   7                                                              step = 0;
+ 217   7                                                              flag_obj = 0;
+ 218   7                                                              flag_put_color = 0;
+ 219   7                                                              flag_test_color = 0;
+ 220   7                                                              color = 0;
+ 221   7                                                              record++;
+ 222   7                                                      }
+ 223   6                                                      /*防止冲出地图*/
+ 224   6                                                      if (qtis_color == 32 && qtis == 0 && color != 0 && flag_put_color == 1)
+ 225   6                                                      {
+ 226   7      
+ 227   7                                                              flag_track = 0;
+ 228   7                                                              stop();
+ 229   7                                                              back(27);
+ 230   7                                                              turn_back();
+ 231   7                                                              flag_track = 1;
+ 232   7                                                              obj_count++;
+ 233   7                                                              step = 0;
+ 234   7                                                              flag_obj = 0;
+ 235   7                                                              flag_put_color = 0;
+ 236   7                                                              flag_test_color = 0;
+ 237   7                                                              color = 0;
+ 238   7                                                              record++;
+ 239   7                                                      }
+ 240   6                                              }
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 5   
 
- 241   5                                              /* 4 qtis */
- 242   5                                              // if (qtis == 0)
- 243   5                                              //      ii++;
- 244   5                                              // if (ii > 2 && qtis == 0 && color != 0)
- 245   5                                              // {
- 246   5                                              //      back(30);
- 247   5                                              //      turn_back();
- 248   5                                              //      obj_count++;
- 249   5                                              //      flag_test_color = 0;
- 250   5                                              //      color = 0;
- 251   5                                              //      ii = 0;
- 252   5                                              // }
- 253   5                                      }
- 254   4                              }
- 255   3                              else
- 256   3                              {
- 257   4                                      Fast_forward(80);
- 258   4                                      turn_back();
- 259   4                                      flag_test_color = 0;
- 260   4                              }
- 261   3                      }
- 262   2      
- 263   2                      //没有物块的路，遇到白点返回
- 264   2                      if (record % 2 == 1 && flag_obj == 0)
- 265   2                      {
- 266   3                              if (qtis == 0)
- 267   3                                      ii++;
- 268   3                              if (ii > 2 && (qtis == 0 || qtis == 10 || qtis == 5 || qtis == 9 || qtis == 11 || qtis == 13))
- 269   3                              {
- 270   4                                      flag_turn = 1;
- 271   4                                      Fast_forward(65);
- 272   4                                      turn_back();
- 273   4                                      record++;
- 274   4                                      ii = 0;
- 275   4                              }
- 276   3                      }
- 277   2      
- 278   2                      /*把物体间隔放到缓冲区*/
- 279   2                      if(record % 2 == 0 && record > 0 && flag_obj == 1 && flag_interval == 1)
- 280   2                      {
- 281   3                              if(step > (160 - j * 34)) 
- 282   3                              {
- 283   4                                      back(25);
- 284   4                                      turn_back();
- 285   4                                      flag_obj = 0;
- 286   4                                      step = 0;
- 287   4                                      flag_interval = 0;
- 288   4                                      j++;
- 289   4                              }
- 290   3                              flag_dis = 0;
- 291   3                      }
- 292   2                      else if(record % 2 == 0 && record > 0 && flag_turn == 1)
- 293   2                      {
- 294   3                              if(qtis == 15)
- 295   3                              {
- 296   4                                      step = 0;
- 297   4                                      flag_obj = 0;
- 298   4                                      switch(record)                          
- 299   4                                      {
- 300   5                                              case 2:Fast_forward(17);turn_custom(1440, 1440, 34);turn_left_45();break;
- 301   5                                              case 4:Fast_forward(16);turn_left_45();turn_custom(1440, 1440, 34);break;       
- 302   5                                              case 6:Fast_forward(16);turn_back();turn_custom(1560,1560,20);break;
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 6   
+ 241   5                                              
+ 242   5                                              /* 4 qtis */
+ 243   5                                              // if (qtis == 0)
+ 244   5                                              //      ii++;
+ 245   5                                              // if (ii > 2 && qtis == 0 && color != 0)
+ 246   5                                              // {
+ 247   5                                              //      back(30);
+ 248   5                                              //      turn_back();
+ 249   5                                              //      obj_count++;
+ 250   5                                              //      flag_test_color = 0;
+ 251   5                                              //      color = 0;
+ 252   5                                              //      ii = 0;
+ 253   5                                              // }
+ 254   5                                      }
+ 255   4                              }
+ 256   3                              else
+ 257   3                              {
+ 258   4                                      Fast_forward(80);
+ 259   4                                      turn_back();
+ 260   4                                      flag_test_color = 0;
+ 261   4                              }
+ 262   3                      }
+ 263   2      
+ 264   2                      //没有物块的路，遇到白点返回
+ 265   2                      if (record % 2 == 1 && flag_obj == 0)
+ 266   2                      {
+ 267   3                              if (qtis == 0)
+ 268   3                                      ii++;
+ 269   3                              if (ii > 2 && (qtis == 0 || qtis == 10 || qtis == 5 || qtis == 9 || qtis == 11 || qtis == 13))
+ 270   3                              {
+ 271   4                                      flag_turn = 1;
+ 272   4                                      Fast_forward(65);
+ 273   4                                      turn_back();
+ 274   4                                      record++;
+ 275   4                                      ii = 0;
+ 276   4                              }
+ 277   3                      }
+ 278   2      
+ 279   2                      /*把物体间隔放到缓冲区*/
+ 280   2                      if(record % 2 == 0 && record > 0 && flag_obj == 1 && flag_interval == 1)
+ 281   2                      {
+ 282   3                              if(step > (160 - j * 31)) 
+ 283   3                              {
+ 284   4                                      back(25);
+ 285   4                                      turn_back();
+ 286   4                                      flag_obj = 0;
+ 287   4                                      step = 0;
+ 288   4                                      flag_interval = 0;
+ 289   4                                      j++;
+ 290   4                              }
+ 291   3                              flag_dis = 0;
+ 292   3                      }
+ 293   2                      else if(record % 2 == 0 && record > 0 && flag_turn == 1)
+ 294   2                      {
+ 295   3                              if(qtis == 15)
+ 296   3                              {
+ 297   4                                      step = 0;
+ 298   4                                      flag_obj = 0;
+ 299   4                                      switch(record)                          
+ 300   4                                      {
+ 301   5                                              case 2:Fast_forward(17);turn_custom(1440, 1440, 34);turn_left_45();break;
+ 302   5                                              case 4:Fast_forward(16);turn_left_45();turn_custom(1440, 1440, 34);break;       
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 6   
 
- 303   5                                              case 8:Fast_forward(16);turn_left_45();turn_left_90();break;
- 304   5                                              case 10:Fast_forward(16);turn_left_90();break;
- 305   5                                      }
- 306   4                                      record++;
- 307   4                                      if (record % 2 == 1 && record > 0)
- 308   4                                      {
- 309   5                                              flag_dis = 1;
- 310   5                                              flag_turn_r = 1;
- 311   5                                      }
- 312   4                                      else
- 313   4                                      {
- 314   5                                              flag_interval_step = 1;
- 315   5                                              flag = 0;
- 316   5                                              flag_dis = 0;
- 317   5                                      }
- 318   4                                      ii = 0;
- 319   4                                      flag_turn = 0;
- 320   4                              }
- 321   3                      }
- 322   2      
- 323   2                      if (step > 70 && flag_obj == 0 && flag_interval_step == 1)
- 324   2                      {
- 325   3                              step = 0;
- 326   3                              flag_interval_step = 0;
- 327   3                      }
- 328   2      
- 329   2                      if(take_obj_count == 3)
- 330   2                      {
- 331   3                              if(qtis == 15 && flag_turn == 2)
- 332   3                              {
- 333   4                                      step = 0;
- 334   4                                      switch(record)                          
- 335   4                                      {
- 336   5                                              case 2:Fast_forward(15);turn_left_90();break;
- 337   5                                              case 4:Fast_forward(15);turn_left_90();turn_left_45();break;    
- 338   5                                              case 6:Fast_forward(20);turn_back();break;
- 339   5                                              case 8:Fast_forward(15);turn_right_45();turn_right_90();break;
- 340   5                                              case 10:Fast_forward(15);turn_right_90();break;
- 341   5                                      }
- 342   4                                      stop();
- 343   4                                      delay_nms(500);
- 344   4                                      break;
- 345   4                              }
- 346   3                      }
- 347   2              }
- 348   1      
- 349   1              /* 第二部分 前置*/
- 350   1              flag_back = 0;
- 351   1              if(take_obj_count == 3)
- 352   1              {
- 353   2                      while (1)
- 354   2                      {
- 355   3                              if(flag_track == 1)
- 356   3                              {
- 357   4                                      tracking();
- 358   4                              }
- 359   3      
- 360   3                              if(take_obj_count == 3 && color != 0)
- 361   3                              {
- 362   4                                      step = 0;
- 363   4                                      take_obj_count = 0;
- 364   4                                      flag_put_color = 1;
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 7   
+ 303   5                                              case 6:Fast_forward(16);turn_back();turn_custom(1560,1560,20);break;
+ 304   5                                              case 8:Fast_forward(16);turn_left_45();turn_left_90();break;
+ 305   5                                              case 10:Fast_forward(16);turn_left_90();break;
+ 306   5                                      }
+ 307   4                                      record++;
+ 308   4                                      if (record % 2 == 1 && record > 0)
+ 309   4                                      {
+ 310   5                                              flag_dis = 1;
+ 311   5                                              flag_turn_r = 1;
+ 312   5                                      }
+ 313   4                                      else
+ 314   4                                      {
+ 315   5                                              flag_interval_step = 1;
+ 316   5                                              flag = 0;
+ 317   5                                              flag_dis = 0;
+ 318   5                                      }
+ 319   4                                      ii = 0;
+ 320   4                                      flag_turn = 0;
+ 321   4                              }
+ 322   3                      }
+ 323   2      
+ 324   2                      if (step > 70 && flag_obj == 0 && flag_interval_step == 1)
+ 325   2                      {
+ 326   3                              step = 0;
+ 327   3                              flag_interval_step = 0;
+ 328   3                      }
+ 329   2      
+ 330   2                      if(take_obj_count == 3)
+ 331   2                      {
+ 332   3                              if(qtis == 15 && flag_turn == 2)
+ 333   3                              {
+ 334   4                                      step = 0;
+ 335   4                                      switch(record)                          
+ 336   4                                      {
+ 337   5                                              case 2:Fast_forward(15);turn_left_90();break;
+ 338   5                                              case 4:Fast_forward(15);turn_left_90();turn_left_45();break;    
+ 339   5                                              case 6:Fast_forward(20);turn_back();break;
+ 340   5                                              case 8:Fast_forward(15);turn_right_45();turn_right_90();break;
+ 341   5                                              case 10:Fast_forward(15);turn_right_90();break;
+ 342   5                                      }
+ 343   4                                      stop();
+ 344   4                                      delay_nms(500);
+ 345   4                                      break;
+ 346   4                              }
+ 347   3                      }
+ 348   2              }
+ 349   1      
+ 350   1              /* 第二部分 前置*/
+ 351   1              flag_back = 0;
+ 352   1              if(take_obj_count == 3)
+ 353   1              {
+ 354   2                      while (1)
+ 355   2                      {
+ 356   3                              if(flag_track == 1)
+ 357   3                              {
+ 358   4                                      tracking();
+ 359   4                              }
+ 360   3      
+ 361   3                              if(take_obj_count == 3 && color != 0)
+ 362   3                              {
+ 363   4                                      step = 0;
+ 364   4                                      take_obj_count = 0;
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 7   
 
- 365   4                                      switch (color)
- 366   4                                      {
- 367   5                                              case YELLOW:turn_left_90();break;
- 368   5                                              case WHITE:turn_left_45();break;
- 369   5                                              case RED:Fast_forward(10);break;
- 370   5                                              case BLACK:turn_right_45();break;
- 371   5                                              case BLUE:turn_right_90();break;
- 372   5                                      }
- 373   4                              }
- 374   3      
- 375   3                              if (step >= 80)
- 376   3                              {
- 377   4                                      if (color == WHITE || color == RED || color == BLACK)
- 378   4                                      {
- 379   5                                              if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
- 380   5                                              {
- 381   6                                                      flag_track = 0;
- 382   6                                                      Fast_forward(6);
- 383   6                                                      stop();
- 384   6                                                      back(27);
- 385   6                                                      turn_back();
- 386   6                                                      flag_track = 1;
- 387   6                                                      obj_count++;
- 388   6                                                      step = 0;
- 389   6                                                      flag_back = 1;
- 390   6                                                      flag_put_color = 0;
- 391   6                                              }
- 392   5                                      }
- 393   4      
- 394   4                                      if (color == YELLOW)
- 395   4                                      {
- 396   5                                              if (qtis_color == 32 && color != 0 && flag_put_color == 1)
- 397   5                                              {
- 398   6                                                      flag_track = 0;
- 399   6                                                      Fast_forward(20);
- 400   6                                                      // for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
- 401   6                                                      // {
- 402   6                                                      //      turn_r(1510, 1510);
- 403   6                                                      // }
- 404   6                                                      stop();
- 405   6                                                      back(27);
- 406   6                                                      turn_back();
- 407   6                                                      flag_track = 1;
- 408   6                                                      obj_count++;
- 409   6                                                      step = 0;
- 410   6                                                      flag_back = 1;
- 411   6                                                      flag_put_color = 0;
- 412   6                                              }
- 413   5      
- 414   5                                              /*防止冲出地图*/
- 415   5                                              if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
- 416   5                                              {
- 417   6                                                      flag_track = 0;
- 418   6                                                      // for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
- 419   6                                                      // {
- 420   6                                                      //      turn_r(1510, 1510);
- 421   6                                                      // }
- 422   6                                                      stop();
- 423   6                                                      back(27);
- 424   6                                                      turn_back();
- 425   6                                                      flag_track = 1;
- 426   6                                                      obj_count++;
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 8   
+ 365   4                                      flag_put_color = 1;
+ 366   4                                      switch (color)
+ 367   4                                      {
+ 368   5                                              case YELLOW:turn_left_90();break;
+ 369   5                                              case WHITE:turn_left_45();break;
+ 370   5                                              case RED:Fast_forward(10);break;
+ 371   5                                              case BLACK:turn_right_45();break;
+ 372   5                                              case BLUE:turn_right_90();break;
+ 373   5                                      }
+ 374   4                              }
+ 375   3      
+ 376   3                              if (step >= 80)
+ 377   3                              {
+ 378   4                                      if (color == WHITE || color == RED || color == BLACK)
+ 379   4                                      {
+ 380   5                                              if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
+ 381   5                                              {
+ 382   6                                                      flag_track = 0;
+ 383   6                                                      Fast_forward(6);
+ 384   6                                                      stop();
+ 385   6                                                      back(27);
+ 386   6                                                      turn_back();
+ 387   6                                                      flag_track = 1;
+ 388   6                                                      obj_count++;
+ 389   6                                                      step = 0;
+ 390   6                                                      flag_back = 1;
+ 391   6                                                      flag_put_color = 0;
+ 392   6                                              }
+ 393   5                                      }
+ 394   4      
+ 395   4                                      if (color == YELLOW)
+ 396   4                                      {
+ 397   5                                              if (qtis_color == 32 && color != 0 && flag_put_color == 1)
+ 398   5                                              {
+ 399   6                                                      flag_track = 0;
+ 400   6                                                      Fast_forward(20);
+ 401   6                                                      // for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+ 402   6                                                      // {
+ 403   6                                                      //      turn_r(1510, 1510);
+ 404   6                                                      // }
+ 405   6                                                      stop();
+ 406   6                                                      back(27);
+ 407   6                                                      turn_back();
+ 408   6                                                      flag_track = 1;
+ 409   6                                                      obj_count++;
+ 410   6                                                      step = 0;
+ 411   6                                                      flag_back = 1;
+ 412   6                                                      flag_put_color = 0;
+ 413   6                                              }
+ 414   5      
+ 415   5                                              /*防止冲出地图*/
+ 416   5                                              if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
+ 417   5                                              {
+ 418   6                                                      flag_track = 0;
+ 419   6                                                      // for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+ 420   6                                                      // {
+ 421   6                                                      //      turn_r(1510, 1510);
+ 422   6                                                      // }
+ 423   6                                                      stop();
+ 424   6                                                      back(27);
+ 425   6                                                      turn_back();
+ 426   6                                                      flag_track = 1;
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 8   
 
- 427   6                                                      step = 0;
- 428   6                                                      flag_back = 1;
- 429   6                                                      flag_put_color = 0;
- 430   6                                              }
- 431   5                                      }
- 432   4      
- 433   4                                      if (color == BLUE)
- 434   4                                      {
- 435   5                                              if (qtis_color == 16 && color != 0 && flag_put_color == 1)
- 436   5                                              {
- 437   6      
- 438   6                                                      flag_track = 0;
- 439   6                                                      Fast_forward(17);
- 440   6                                                      stop();
- 441   6                                                      back(27);
- 442   6                                                      turn_back();
- 443   6                                                      flag_track = 1;
- 444   6                                                      obj_count++;
- 445   6                                                      step = 0;
- 446   6                                                      flag_back = 1;
- 447   6                                                      flag_put_color = 0;
- 448   6                                              }
- 449   5                                              /*防止冲出地图*/
- 450   5                                              if (qtis_color == 32 && qtis == 0 && color != 0 && flag_put_color == 1)
- 451   5                                              {
- 452   6      
- 453   6                                                      flag_track = 0;
- 454   6                                                      stop();
- 455   6                                                      back(27);
- 456   6                                                      turn_back();
- 457   6                                                      flag_track = 1;
- 458   6                                                      obj_count++;
- 459   6                                                      step = 0;
- 460   6                                                      flag_back = 1;
- 461   6                                                      flag_put_color = 0;
- 462   6                                                      flag_test_color = 0;
- 463   6                                              }
- 464   5                                      }
- 465   4                              }
- 466   3      
- 467   3                              if (qtis == 15 && flag_back == 1)
- 468   3                              {
- 469   4                                      step = 0;
- 470   4                                      switch (color)
- 471   4                                      {
- 472   5                                              case YELLOW:Fast_forward(17);turn_right_90();break;
- 473   5                                              case WHITE:Fast_forward(20);turn_right_45();break;
- 474   5                                              case RED:Fast_forward(20);break;
- 475   5                                              case BLACK:Fast_forward(18);turn_left_45();break;
- 476   5                                              case BLUE:Fast_forward(12);turn_left_90();break;
- 477   5                                      }
- 478   4                                      if(obj_count == 3)
- 479   4                                      {
- 480   5                                              turn_left_90();
- 481   5                                              flag_turn_r = 1;
- 482   5                                      }
- 483   4                                      color = 0;
- 484   4                                      break;
- 485   4                              }
- 486   3                      }
- 487   2              }
- 488   1              
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 9   
+ 427   6                                                      obj_count++;
+ 428   6                                                      step = 0;
+ 429   6                                                      flag_back = 1;
+ 430   6                                                      flag_put_color = 0;
+ 431   6                                              }
+ 432   5                                      }
+ 433   4      
+ 434   4                                      if (color == BLUE)
+ 435   4                                      {
+ 436   5                                              if (qtis_color == 16 && color != 0 && flag_put_color == 1)
+ 437   5                                              {
+ 438   6      
+ 439   6                                                      flag_track = 0;
+ 440   6                                                      Fast_forward(17);
+ 441   6                                                      stop();
+ 442   6                                                      back(27);
+ 443   6                                                      turn_back();
+ 444   6                                                      flag_track = 1;
+ 445   6                                                      obj_count++;
+ 446   6                                                      step = 0;
+ 447   6                                                      flag_back = 1;
+ 448   6                                                      flag_put_color = 0;
+ 449   6                                              }
+ 450   5                                              /*防止冲出地图*/
+ 451   5                                              if (qtis_color == 32 && qtis == 0 && color != 0 && flag_put_color == 1)
+ 452   5                                              {
+ 453   6      
+ 454   6                                                      flag_track = 0;
+ 455   6                                                      stop();
+ 456   6                                                      back(27);
+ 457   6                                                      turn_back();
+ 458   6                                                      flag_track = 1;
+ 459   6                                                      obj_count++;
+ 460   6                                                      step = 0;
+ 461   6                                                      flag_back = 1;
+ 462   6                                                      flag_put_color = 0;
+ 463   6                                                      flag_test_color = 0;
+ 464   6                                              }
+ 465   5                                      }
+ 466   4                              }
+ 467   3      
+ 468   3                              if (qtis == 15 && flag_back == 1)
+ 469   3                              {
+ 470   4                                      step = 0;
+ 471   4                                      switch (color)
+ 472   4                                      {
+ 473   5                                              case YELLOW:Fast_forward(17);turn_right_90();break;
+ 474   5                                              case WHITE:Fast_forward(20);turn_right_45();break;
+ 475   5                                              case RED:Fast_forward(20);break;
+ 476   5                                              case BLACK:Fast_forward(18);turn_left_45();break;
+ 477   5                                              case BLUE:Fast_forward(12);turn_left_90();break;
+ 478   5                                      }
+ 479   4                                      if(obj_count == 3)
+ 480   4                                      {
+ 481   5                                              turn_left_90();
+ 482   5                                              flag_turn_r = 1;
+ 483   5                                      }
+ 484   4                                      color = 0;
+ 485   4                                      break;
+ 486   4                              }
+ 487   3                      }
+ 488   2              }
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 9   
 
- 489   1      
- 490   1              /* 第二部分 判断颜色 搬到指定地点*/
- 491   1              flag_dis = 1;   // 测距离标志位
- 492   1              flag_black = 0; // 黑色物块标志位
- 493   1              flag_put_color = 0;             //放置物块标志位
- 494   1              flag_track = 1;         //循迹标志位
- 495   1              flag_interval_step = 1; //用于跳过底部黑线
- 496   1              ii = 0;
- 497   1              if(obj_count != 3)
- 498   1              {
- 499   2                      while(1)
- 500   2                      {
- 501   3                              // 循迹
- 502   3                              if(flag_track == 1)
- 503   3                              {
- 504   4                                      tracking();
- 505   4                              }
- 506   3      
- 507   3                              if (flag_dis == 1)
- 508   3                              {
- 509   4                                      InitTimer(); // 给超声波计时
- 510   4                                      dis = GetSonarDis();
- 511   4                              }
- 512   3      
- 513   3                              // dis <= 5时判断颜色，获取颜色
- 514   3                              if(dis < 5 && flag_dis == 1)
- 515   3                              {
- 516   4                                      flag_track = 0;
- 517   4                                      Fast_forward(12);
- 518   4                                      stop();
- 519   4                                      color = get_color();
- 520   4                                      turn_back();
- 521   4                                      Fast_forward(20);
- 522   4                                      flag_back = 0;
- 523   4                                      flag_dis = 0;
- 524   4                                      flag_interval_step = 1;
- 525   4                                      step = 0;
- 526   4                                      flag_track = 1;
- 527   4                              }
- 528   3      
- 529   3                              //跳过底部十字
- 530   3                              if (step > 80 && flag_interval_step == 1)
- 531   3                              {
- 532   4                                      step = 0;
- 533   4                                      flag_interval_step = 0;
- 534   4                              }
- 535   3      
- 536   3                              if(flag_interval_step == 0)
- 537   3                              {
- 538   4                                      if (qtis == 15 && flag_back == 0)
- 539   4                                      {
- 540   5                                              step = 0;
- 541   5                                              ii = 0;
- 542   5                                              switch (color)
- 543   5                                              {
- 544   6                                                      case YELLOW:Fast_forward(12);turn_left_90();break;
- 545   6                                                      case WHITE:Fast_forward(15);turn_left_45();break;
- 546   6                                                      case RED:Fast_forward(15);break;
- 547   6                                                      case BLACK:Fast_forward(15);turn_right_45();break;
- 548   6                                                      case BLUE:Fast_forward(15);turn_right_90();break;
- 549   6                                              }
- 550   5                                              flag_put_color = 1;
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 10  
+ 489   1              
+ 490   1      
+ 491   1              /* 第二部分 判断颜色 搬到指定地点*/
+ 492   1              flag_dis = 1;   // 测距离标志位
+ 493   1              flag_black = 0; // 黑色物块标志位
+ 494   1              flag_put_color = 0;             //放置物块标志位
+ 495   1              flag_track = 1;         //循迹标志位
+ 496   1              flag_interval_step = 1; //用于跳过底部黑线
+ 497   1              ii = 0;
+ 498   1              if(obj_count != 3)
+ 499   1              {
+ 500   2                      while(1)
+ 501   2                      {
+ 502   3                              // 循迹
+ 503   3                              if(flag_track == 1)
+ 504   3                              {
+ 505   4                                      tracking();
+ 506   4                              }
+ 507   3      
+ 508   3                              if (flag_dis == 1)
+ 509   3                              {
+ 510   4                                      InitTimer(); // 给超声波计时
+ 511   4                                      dis = GetSonarDis();
+ 512   4                              }
+ 513   3      
+ 514   3                              // dis <= 5时判断颜色，获取颜色
+ 515   3                              if(dis < 5 && flag_dis == 1)
+ 516   3                              {
+ 517   4                                      flag_track = 0;
+ 518   4                                      Fast_forward(12);
+ 519   4                                      stop();
+ 520   4                                      color = get_color();
+ 521   4                                      turn_back();
+ 522   4                                      Fast_forward(20);
+ 523   4                                      flag_back = 0;
+ 524   4                                      flag_dis = 0;
+ 525   4                                      flag_interval_step = 1;
+ 526   4                                      step = 0;
+ 527   4                                      flag_track = 1;
+ 528   4                              }
+ 529   3      
+ 530   3                              //跳过底部十字
+ 531   3                              if (step > 80 && flag_interval_step == 1)
+ 532   3                              {
+ 533   4                                      step = 0;
+ 534   4                                      flag_interval_step = 0;
+ 535   4                              }
+ 536   3      
+ 537   3                              if(flag_interval_step == 0)
+ 538   3                              {
+ 539   4                                      if (qtis == 15 && flag_back == 0)
+ 540   4                                      {
+ 541   5                                              step = 0;
+ 542   5                                              ii = 0;
+ 543   5                                              switch (color)
+ 544   5                                              {
+ 545   6                                                      case YELLOW:Fast_forward(12);turn_left_90();break;
+ 546   6                                                      case WHITE:Fast_forward(15);turn_left_45();break;
+ 547   6                                                      case RED:Fast_forward(15);break;
+ 548   6                                                      case BLACK:Fast_forward(15);turn_right_45();break;
+ 549   6                                                      case BLUE:Fast_forward(15);turn_right_90();break;
+ 550   6                                              }
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 10  
 
- 551   5                                      }
- 552   4                              }
- 553   3      
- 554   3                              if(step > 80)
- 555   3                              {
- 556   4                                      if (color == WHITE || color == RED || color == BLACK)
- 557   4                                      {
- 558   5                                              if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
- 559   5                                              {
- 560   6                                                      flag_track = 0;
- 561   6                                                      Fast_forward(6);
- 562   6                                                      stop();
- 563   6                                                      back(27);
- 564   6                                                      turn_back();
- 565   6                                                      flag_track = 1;
- 566   6                                                      obj_count++;
- 567   6                                                      step = 0;
- 568   6                                                      flag_back = 1;
- 569   6                                                      flag_put_color = 0;
- 570   6                                              }
- 571   5                                      }
- 572   4      
- 573   4                                      if (color == YELLOW)
- 574   4                                      {
- 575   5                                              if (qtis_color == 32 && color != 0 && flag_put_color == 1)
- 576   5                                              {
- 577   6                                                      flag_track = 0;
- 578   6                                                      Fast_forward(20);
- 579   6                                                      for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
- 580   6                                                      {
- 581   7                                                              turn_r(1510, 1510);
- 582   7                                                      }
- 583   6                                                      stop();
- 584   6                                                      back(27);
- 585   6                                                      turn_back();
- 586   6                                                      flag_track = 1;
- 587   6                                                      obj_count++;
- 588   6                                                      step = 0;
- 589   6                                                      flag_back = 1;
- 590   6                                                      flag_put_color = 0;
- 591   6                                              }
- 592   5      
- 593   5                                              /*防止冲出地图*/
- 594   5                                              if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
- 595   5                                              {
- 596   6                                                      flag_track = 0;
- 597   6                                                      for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
- 598   6                                                      {
- 599   7                                                              turn_r(1510, 1510);
- 600   7                                                      }
- 601   6                                                      stop();
- 602   6                                                      back(27);
- 603   6                                                      turn_back();
- 604   6                                                      flag_track = 1;
- 605   6                                                      obj_count++;
- 606   6                                                      step = 0;
- 607   6                                                      flag_back = 1;
- 608   6                                                      flag_put_color = 0;
- 609   6                                              }
- 610   5                                      }
- 611   4      
- 612   4                                      if (color == BLUE)
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 11  
+ 551   5                                              flag_put_color = 1;
+ 552   5                                      }
+ 553   4                              }
+ 554   3      
+ 555   3                              if(step > 80)
+ 556   3                              {
+ 557   4                                      if (color == WHITE || color == RED || color == BLACK)
+ 558   4                                      {
+ 559   5                                              if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
+ 560   5                                              {
+ 561   6                                                      flag_track = 0;
+ 562   6                                                      Fast_forward(6);
+ 563   6                                                      stop();
+ 564   6                                                      back(27);
+ 565   6                                                      turn_back();
+ 566   6                                                      flag_track = 1;
+ 567   6                                                      obj_count++;
+ 568   6                                                      step = 0;
+ 569   6                                                      flag_back = 1;
+ 570   6                                                      flag_put_color = 0;
+ 571   6                                              }
+ 572   5                                      }
+ 573   4      
+ 574   4                                      if (color == YELLOW)
+ 575   4                                      {
+ 576   5                                              if (qtis_color == 32 && color != 0 && flag_put_color == 1)
+ 577   5                                              {
+ 578   6                                                      flag_track = 0;
+ 579   6                                                      Fast_forward(20);
+ 580   6                                                      for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+ 581   6                                                      {
+ 582   7                                                              turn_r(1510, 1510);
+ 583   7                                                      }
+ 584   6                                                      stop();
+ 585   6                                                      back(27);
+ 586   6                                                      turn_back();
+ 587   6                                                      flag_track = 1;
+ 588   6                                                      obj_count++;
+ 589   6                                                      step = 0;
+ 590   6                                                      flag_back = 1;
+ 591   6                                                      flag_put_color = 0;
+ 592   6                                              }
+ 593   5      
+ 594   5                                              /*防止冲出地图*/
+ 595   5                                              if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
+ 596   5                                              {
+ 597   6                                                      flag_track = 0;
+ 598   6                                                      for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+ 599   6                                                      {
+ 600   7                                                              turn_r(1510, 1510);
+ 601   7                                                      }
+ 602   6                                                      stop();
+ 603   6                                                      back(27);
+ 604   6                                                      turn_back();
+ 605   6                                                      flag_track = 1;
+ 606   6                                                      obj_count++;
+ 607   6                                                      step = 0;
+ 608   6                                                      flag_back = 1;
+ 609   6                                                      flag_put_color = 0;
+ 610   6                                              }
+ 611   5                                      }
+ 612   4      
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 11  
 
- 613   4                                      {
- 614   5                                              if (qtis_color == 16 && color != 0 && flag_put_color == 1)
- 615   5                                              {
- 616   6      
- 617   6                                                      flag_track = 0;
- 618   6                                                      Fast_forward(17);
- 619   6                                                      stop();
- 620   6                                                      back(27);
- 621   6                                                      turn_back();
- 622   6                                                      flag_track = 1;
- 623   6                                                      obj_count++;
- 624   6                                                      step = 0;
- 625   6                                                      flag_back = 1;
- 626   6                                                      flag_put_color = 0;
- 627   6                                              }
- 628   5                                              /*防止冲出地图*/
- 629   5                                              if (qtis_color == 32 && qtis == 0 && color != 0 && flag_put_color == 1)
- 630   5                                              {
- 631   6      
- 632   6                                                      flag_track = 0;
- 633   6                                                      stop();
- 634   6                                                      back(27);
- 635   6                                                      turn_back();
- 636   6                                                      flag_track = 1;
- 637   6                                                      obj_count++;
- 638   6                                                      step = 0;
- 639   6                                                      flag_back = 1;
- 640   6                                                      flag_put_color = 0;
- 641   6                                              }
- 642   5                                      }
- 643   4      
- 644   4                                      /* 4 qtis */
- 645   4                                      // if (qtis == 0)
- 646   4                                      //      ii++;
- 647   4                                      // if (ii > 2 && qtis == 0 && color != 0)
- 648   4                                      // {
- 649   4                                      //      back(30);
- 650   4                                      //      turn_back();
- 651   4                                      //      obj_count++;
- 652   4                                      //      step = 0;
- 653   4                                      //      flag_back = 1;
- 654   4                                      //      flag_put_color = 0;
- 655   4                                      //      ii = 0;
- 656   4                                      // }
- 657   4                              }
- 658   3                              
- 659   3                              if(flag_interval_step == 0)
- 660   3                              {
- 661   4                                      if (qtis == 15 && flag_back == 1)
- 662   4                                      {
- 663   5                                              flag_dis = 1;
- 664   5                                              step = 0;
- 665   5                                              switch (color)
- 666   5                                              {
- 667   6                                                      case YELLOW:Fast_forward(18);turn_right_90();break;
- 668   6                                                      case WHITE:Fast_forward(20);turn_right_45();break;
- 669   6                                                      case RED:Fast_forward(22);break;
- 670   6                                                      case BLACK:Fast_forward(18);turn_left_45();break;
- 671   6                                                      case BLUE:Fast_forward(15);turn_left_90();break;
- 672   6                                              }
- 673   5                                              color = 0;
- 674   5                                              if(obj_count == 3)
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 12  
+ 613   4                                      if (color == BLUE)
+ 614   4                                      {
+ 615   5                                              if (qtis_color == 16 && color != 0 && flag_put_color == 1)
+ 616   5                                              {
+ 617   6      
+ 618   6                                                      flag_track = 0;
+ 619   6                                                      Fast_forward(17);
+ 620   6                                                      stop();
+ 621   6                                                      back(27);
+ 622   6                                                      turn_back();
+ 623   6                                                      flag_track = 1;
+ 624   6                                                      obj_count++;
+ 625   6                                                      step = 0;
+ 626   6                                                      flag_back = 1;
+ 627   6                                                      flag_put_color = 0;
+ 628   6                                              }
+ 629   5                                              /*防止冲出地图*/
+ 630   5                                              if (qtis_color == 32 && qtis == 0 && color != 0 && flag_put_color == 1)
+ 631   5                                              {
+ 632   6      
+ 633   6                                                      flag_track = 0;
+ 634   6                                                      stop();
+ 635   6                                                      back(27);
+ 636   6                                                      turn_back();
+ 637   6                                                      flag_track = 1;
+ 638   6                                                      obj_count++;
+ 639   6                                                      step = 0;
+ 640   6                                                      flag_back = 1;
+ 641   6                                                      flag_put_color = 0;
+ 642   6                                              }
+ 643   5                                      }
+ 644   4      
+ 645   4                                      /* 4 qtis */
+ 646   4                                      // if (qtis == 0)
+ 647   4                                      //      ii++;
+ 648   4                                      // if (ii > 2 && qtis == 0 && color != 0)
+ 649   4                                      // {
+ 650   4                                      //      back(30);
+ 651   4                                      //      turn_back();
+ 652   4                                      //      obj_count++;
+ 653   4                                      //      step = 0;
+ 654   4                                      //      flag_back = 1;
+ 655   4                                      //      flag_put_color = 0;
+ 656   4                                      //      ii = 0;
+ 657   4                                      // }
+ 658   4                              }
+ 659   3                              
+ 660   3                              if(flag_interval_step == 0)
+ 661   3                              {
+ 662   4                                      if (qtis == 15 && flag_back == 1)
+ 663   4                                      {
+ 664   5                                              flag_dis = 1;
+ 665   5                                              step = 0;
+ 666   5                                              switch (color)
+ 667   5                                              {
+ 668   6                                                      case YELLOW:Fast_forward(18);turn_right_90();break;
+ 669   6                                                      case WHITE:Fast_forward(20);turn_right_45();break;
+ 670   6                                                      case RED:Fast_forward(22);break;
+ 671   6                                                      case BLACK:Fast_forward(18);turn_left_45();break;
+ 672   6                                                      case BLUE:Fast_forward(15);turn_left_90();break;
+ 673   6                                              }
+ 674   5                                              color = 0;
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 12  
 
- 675   5                                              {
- 676   6                                                      turn_left_90();
- 677   6                                                      flag_turn_r = 1;
- 678   6                                                      break;
- 679   6                                              }
- 680   5                                      }
- 681   4                              }
- 682   3                      }
- 683   2              }
- 684   1              
- 685   1      
- 686   1              /*第三阶段 搬运黑白物块*/
- 687   1              flag_obj = 0;
- 688   1              flag_black = 0; // 黑色物块标志位
- 689   1              flag_back = 0;          //返回标志位
- 690   1              flag_track = 1;
- 691   1              obj_count = 0;
- 692   1              color = 0;
- 693   1              dis = 100;
- 694   1              ii = 0;
- 695   1              step = 0;
- 696   1      
- 697   1              flag_turn_r = 1;
- 698   1              while(1)
- 699   1              {
- 700   2                      // 循迹
- 701   2                      if(flag_track == 1)
- 702   2                      {
- 703   3                              tracking();
- 704   3                      }
- 705   2      
- 706   2                      if(flag_turn_r == 1)
- 707   2                      {
- 708   3                              turn_r_count = 0;
- 709   3                              for(i=0; i < 185; i++)               //利用超声波搜索第五个物块500
- 710   3                              {
- 711   4                                      flag_track = 0;                 
- 712   4                                      InitTimer();  //定时器初始化
- 713   4                                      dis = GetSonarDis(); //启动超声波
- 714   4                                      turn_r(1529,1529); //微转动
- 715   4                                      if(dis < 36)
- 716   4                                      {
- 717   5                                              turn_r_count = i;
- 718   5                                              if(black_white_count > 7)  //有几次次检测到物块，则前进80步，取下物块。
- 719   5                                              {
- 720   6                                                      turn_r(1540, 1540); // 微转动
- 721   6                                                      stop();
- 722   6                                                      Fast_forward(60);
- 723   6                                                      flag_track = 1;
- 724   6                                                      flag_obj = 1;
- 725   6                                                      flag_bw_back = 1;
- 726   6                                                      black_white_count = 0;
- 727   6                                                      break;
- 728   6                                              }
- 729   5                                              black_white_count++;
- 730   5                                      }
- 731   4                              }
- 732   3                              flag_turn_r = 0;
- 733   3                              
- 734   3                              if (flag_obj == 0)
- 735   3                              {
- 736   4                                      turn_back();
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 13  
+ 675   5                                              if(obj_count == 3)
+ 676   5                                              {
+ 677   6                                                      turn_left_90();
+ 678   6                                                      flag_turn_r = 1;
+ 679   6                                                      break;
+ 680   6                                              }
+ 681   5                                      }
+ 682   4                              }
+ 683   3                      }
+ 684   2              }
+ 685   1              
+ 686   1      
+ 687   1              /*第三阶段 搬运黑白物块*/
+ 688   1              flag_obj = 0;
+ 689   1              flag_black = 0; // 黑色物块标志位
+ 690   1              flag_back = 0;          //返回标志位
+ 691   1              flag_track = 1;
+ 692   1              obj_count = 0;
+ 693   1              color = 0;
+ 694   1              dis = 100;
+ 695   1              ii = 0;
+ 696   1              step = 0;
+ 697   1      
+ 698   1              flag_turn_r = 1;
+ 699   1              while(1)
+ 700   1              {
+ 701   2                      // 循迹
+ 702   2                      if(flag_track == 1)
+ 703   2                      {
+ 704   3                              tracking();
+ 705   3                      }
+ 706   2      
+ 707   2                      if(flag_turn_r == 1)
+ 708   2                      {
+ 709   3                              turn_r_count = 0;
+ 710   3                              for(i=0; i < 185; i++)               //利用超声波搜索第五个物块500
+ 711   3                              {
+ 712   4                                      flag_track = 0;                 
+ 713   4                                      InitTimer();  //定时器初始化
+ 714   4                                      dis = GetSonarDis(); //启动超声波
+ 715   4                                      turn_r(1529,1529); //微转动
+ 716   4                                      if(dis < 36)
+ 717   4                                      {
+ 718   5                                              turn_r_count = i;
+ 719   5                                              if(black_white_count > 7)  //有几次次检测到物块，则前进80步，取下物块。
+ 720   5                                              {
+ 721   6                                                      turn_r(1540, 1540); // 微转动
+ 722   6                                                      stop();
+ 723   6                                                      Fast_forward(60);
+ 724   6                                                      flag_track = 1;
+ 725   6                                                      flag_obj = 1;
+ 726   6                                                      flag_bw_back = 1;
+ 727   6                                                      black_white_count = 0;
+ 728   6                                                      break;
+ 729   6                                              }
+ 730   5                                              black_white_count++;
+ 731   5                                      }
+ 732   4                              }
+ 733   3                              flag_turn_r = 0;
+ 734   3                              
+ 735   3                              if (flag_obj == 0)
+ 736   3                              {
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 13  
 
- 737   4                                      flag_turn_r = 1;
- 738   4                                      //turn_right_90();
- 739   4                                      //obj_count = 2;
- 740   4                                      color = 0;
- 741   4                              }
- 742   3                      }
- 743   2      
- 744   2                      if (turn_r_count > 75)
- 745   2                      {
- 746   3                              flag_left = 1;
- 747   3                              flag_right = 0;
- 748   3                      }
- 749   2                      else
- 750   2                      {
- 751   3                              flag_right = 1;
- 752   3                              flag_left = 0;
- 753   3                      }
- 754   2      
- 755   2                      if(qtis == 15 && flag_bw_back == 1)
- 756   2                      {
- 757   3                              step = 0;
- 758   3                              flag_bw_color = 1;
- 759   3                              if (flag_right == 1)
- 760   3                              {
- 761   4                                      Fast_forward(14);
- 762   4                                      turn_custom(1570, 1570, 30);
- 763   4                              }
- 764   3                              else if (flag_left == 1)
- 765   3                              {
- 766   4                                      Fast_forward(23);
- 767   4                                      turn_custom(1430, 1430, 45);
- 768   4                              }
- 769   3                              flag_bw_back = 0;
- 770   3                      }
- 771   2      
- 772   2                      if (qtis == 15 && flag_bw_color == 1 && step > 10)
- 773   2                      {
- 774   3                              step = 0;
- 775   3                              if (flag_right == 1)
- 776   3                              {
- 777   4                                      Fast_forward(15);
- 778   4                                      turn_right_120();
- 779   4                                      //Fast_forward(20);
- 780   4                                      flag_back = 0;
- 781   4                                      flag_con = 1;
- 782   4                              }
- 783   3                              else if (flag_left == 1)
- 784   3                              {
- 785   4                                      Fast_forward(15);
- 786   4                                      turn_left_120();
- 787   4                                      //Fast_forward(20);
- 788   4                                      flag_back = 0;
- 789   4                                      flag_con = 1;
- 790   4                              }
- 791   3                              flag_bw_color = 0;
- 792   3                      }
- 793   2      
- 794   2                      if (qtis == 15 && flag_con == 1 && step > 30)
- 795   2                      {
- 796   3                              stop();
- 797   3                              color = get_color();
- 798   3                              if (color == BLACK)
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 14  
+ 737   4                                      turn_back();
+ 738   4                                      flag_turn_r = 1;
+ 739   4                                      //turn_right_90();
+ 740   4                                      //obj_count = 2;
+ 741   4                                      color = 0;
+ 742   4                              }
+ 743   3                      }
+ 744   2      
+ 745   2                      if (turn_r_count > 75)
+ 746   2                      {
+ 747   3                              flag_left = 1;
+ 748   3                              flag_right = 0;
+ 749   3                      }
+ 750   2                      else
+ 751   2                      {
+ 752   3                              flag_right = 1;
+ 753   3                              flag_left = 0;
+ 754   3                      }
+ 755   2      
+ 756   2                      if(qtis == 15 && flag_bw_back == 1)
+ 757   2                      {
+ 758   3                              step = 0;
+ 759   3                              flag_bw_color = 1;
+ 760   3                              if (flag_right == 1)
+ 761   3                              {
+ 762   4                                      Fast_forward(14);
+ 763   4                                      turn_custom(1570, 1570, 30);
+ 764   4                              }
+ 765   3                              else if (flag_left == 1)
+ 766   3                              {
+ 767   4                                      Fast_forward(23);
+ 768   4                                      turn_custom(1430, 1430, 45);
+ 769   4                              }
+ 770   3                              flag_bw_back = 0;
+ 771   3                      }
+ 772   2      
+ 773   2                      if (qtis == 15 && flag_bw_color == 1 && step > 10)
+ 774   2                      {
+ 775   3                              step = 0;
+ 776   3                              if (flag_right == 1)
+ 777   3                              {
+ 778   4                                      Fast_forward(15);
+ 779   4                                      turn_right_120();
+ 780   4                                      //Fast_forward(20);
+ 781   4                                      flag_back = 0;
+ 782   4                                      flag_con = 1;
+ 783   4                              }
+ 784   3                              else if (flag_left == 1)
+ 785   3                              {
+ 786   4                                      Fast_forward(15);
+ 787   4                                      turn_left_120();
+ 788   4                                      //Fast_forward(20);
+ 789   4                                      flag_back = 0;
+ 790   4                                      flag_con = 1;
+ 791   4                              }
+ 792   3                              flag_bw_color = 0;
+ 793   3                      }
+ 794   2      
+ 795   2                      if (qtis == 15 && flag_con == 1 && step > 30)
+ 796   2                      {
+ 797   3                              stop();
+ 798   3                              color = get_color();
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 14  
 
- 799   3                              {
- 800   4                                      flag_black = 1;
- 801   4                              }
- 802   3                              flag_con = 0;
- 803   3                              flag_back = 0;
- 804   3      
- 805   3                              step = 0;
- 806   3                              ii = 0;
- 807   3                              switch (color)
- 808   3                              {
- 809   4                                      case YELLOW:Fast_forward(12);turn_left_90();break;
- 810   4                                      case WHITE:Fast_forward(15);turn_left_45();break;
- 811   4                                      case RED:Fast_forward(15);break;
- 812   4                                      case BLACK:Fast_forward(15);turn_right_45();break;
- 813   4                                      case BLUE:Fast_forward(15);turn_right_90();break;
- 814   4                              }
- 815   3                              flag_put_color = 1;
- 816   3                      }
- 817   2      
- 818   2                      if(step > 80)
- 819   2                      {
- 820   3                              if (color == WHITE || color == RED || color == BLACK)
- 821   3                              {
- 822   4                                      if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
- 823   4                                      {
- 824   5                                              flag_track = 0;
- 825   5                                              Fast_forward(10);
- 826   5                                              stop();
- 827   5                                              back(30);
- 828   5                                              turn_back();
- 829   5                                              flag_track = 1;
- 830   5                                              obj_count++;
- 831   5                                              step = 0;
- 832   5                                              flag_put_color = 0;
- 833   5                                              flag_back = 1;
- 834   5                                              ii = 0;
- 835   5                                      }
- 836   4                              }
- 837   3                              if (color == YELLOW)
- 838   3                              {
- 839   4                                      if (qtis_color == 32 && color != 0 && flag_put_color == 1)
- 840   4                                      {
- 841   5                                              flag_track = 0;
- 842   5                                              Fast_forward(18);
- 843   5                                              for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
- 844   5                                              {
- 845   6                                                      turn_r(1510, 1510);
- 846   6                                              }
- 847   5                                              stop();
- 848   5                                              back(30);
- 849   5                                              turn_back();
- 850   5                                              flag_track = 1;
- 851   5                                              obj_count++;
- 852   5                                              step = 0;
- 853   5                                              flag_put_color = 0;
- 854   5                                              flag_back = 1;
- 855   5                                              ii = 0;
- 856   5                                      }
- 857   4      
- 858   4                                      /*防止冲出地图*/
- 859   4                                      if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
- 860   4                                      {
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 15  
+ 799   3                              if (color == BLACK)
+ 800   3                              {
+ 801   4                                      flag_black = 1;
+ 802   4                              }
+ 803   3                              flag_con = 0;
+ 804   3                              flag_back = 0;
+ 805   3      
+ 806   3                              step = 0;
+ 807   3                              ii = 0;
+ 808   3                              switch (color)
+ 809   3                              {
+ 810   4                                      case YELLOW:Fast_forward(12);turn_left_90();break;
+ 811   4                                      case WHITE:Fast_forward(15);turn_left_45();break;
+ 812   4                                      case RED:Fast_forward(15);break;
+ 813   4                                      case BLACK:Fast_forward(15);turn_right_45();break;
+ 814   4                                      case BLUE:Fast_forward(15);turn_right_90();break;
+ 815   4                              }
+ 816   3                              flag_put_color = 1;
+ 817   3                      }
+ 818   2      
+ 819   2                      if(step > 80)
+ 820   2                      {
+ 821   3                              if (color == WHITE || color == RED || color == BLACK)
+ 822   3                              {
+ 823   4                                      if ((qtis_color == 48 || qtis_color == 16 || qtis_color == 32) && color != 0 && flag_put_color == 1)
+ 824   4                                      {
+ 825   5                                              flag_track = 0;
+ 826   5                                              Fast_forward(10);
+ 827   5                                              stop();
+ 828   5                                              back(30);
+ 829   5                                              turn_back();
+ 830   5                                              flag_track = 1;
+ 831   5                                              obj_count++;
+ 832   5                                              step = 0;
+ 833   5                                              flag_put_color = 0;
+ 834   5                                              flag_back = 1;
+ 835   5                                              ii = 0;
+ 836   5                                      }
+ 837   4                              }
+ 838   3                              if (color == YELLOW)
+ 839   3                              {
+ 840   4                                      if (qtis_color == 32 && color != 0 && flag_put_color == 1)
+ 841   4                                      {
+ 842   5                                              flag_track = 0;
+ 843   5                                              Fast_forward(18);
+ 844   5                                              for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+ 845   5                                              {
+ 846   6                                                      turn_r(1510, 1510);
+ 847   6                                              }
+ 848   5                                              stop();
+ 849   5                                              back(30);
+ 850   5                                              turn_back();
+ 851   5                                              flag_track = 1;
+ 852   5                                              obj_count++;
+ 853   5                                              step = 0;
+ 854   5                                              flag_put_color = 0;
+ 855   5                                              flag_back = 1;
+ 856   5                                              ii = 0;
+ 857   5                                      }
+ 858   4      
+ 859   4                                      /*防止冲出地图*/
+ 860   4                                      if (qtis_color == 16 && qtis == 0 && color != 0 && flag_put_color == 1)
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 15  
 
- 861   5                                              flag_track = 0;
- 862   5                                              for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
- 863   5                                              {
- 864   6                                                      turn_r(1510, 1510);
- 865   6                                              }
- 866   5                                              stop();
- 867   5                                              back(30);
- 868   5                                              turn_back();
- 869   5                                              flag_track = 1;
- 870   5                                              obj_count++;
- 871   5                                              step = 0;
- 872   5                                              flag_put_color = 0;
- 873   5                                              flag_back = 1;
- 874   5                                              ii = 0;
- 875   5                                      }
- 876   4                              }
- 877   3      
- 878   3                              if (color == BLUE)
- 879   3                              {
- 880   4                                      if (qtis_color == 16 && color != 0 && flag_put_color == 1)
- 881   4                                      {
- 882   5      
- 883   5                                              flag_track = 0;
- 884   5                                              Fast_forward(18);
- 885   5                                              stop();
- 886   5                                              back(30);
- 887   5                                              turn_back();
- 888   5                                              flag_track = 1;
- 889   5                                              obj_count++;
- 890   5                                              step = 0;
- 891   5                                              flag_put_color = 0;
- 892   5                                              flag_back = 1;
- 893   5                                              ii = 0;
- 894   5                                      }
- 895   4                                      /*防止冲出地图*/
- 896   4                                      if (qtis_color == 32 && qtis == 0 && color != 0 && flag_put_color == 1)
- 897   4                                      {
- 898   5      
- 899   5                                              flag_track = 0;
- 900   5                                              stop();
- 901   5                                              back(30);
- 902   5                                              turn_back();
- 903   5                                              flag_track = 1;
- 904   5                                              obj_count++;
- 905   5                                              step = 0;
- 906   5                                              flag_put_color = 0;
- 907   5                                              flag_back = 1;
- 908   5                                              ii = 0;
- 909   5                                      }
- 910   4                              }
- 911   3      
- 912   3                              /* 4qits */
- 913   3                              // 黑色物块放到对应位置，flag_back置1
- 914   3                              //  if(flag_black == 1)
- 915   3                              //  {
- 916   3                              //      if (step >= 45)
- 917   3                              //      {
- 918   3                              //              stop();
- 919   3                              //              back(30);
- 920   3                              //              turn_back();
- 921   3                              //              flag_black = 0;
- 922   3                              //              obj_count++;
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 16  
+ 861   4                                      {
+ 862   5                                              flag_track = 0;
+ 863   5                                              for (turn_r_i = 0; turn_r_i < 3; turn_r_i++)
+ 864   5                                              {
+ 865   6                                                      turn_r(1510, 1510);
+ 866   6                                              }
+ 867   5                                              stop();
+ 868   5                                              back(30);
+ 869   5                                              turn_back();
+ 870   5                                              flag_track = 1;
+ 871   5                                              obj_count++;
+ 872   5                                              step = 0;
+ 873   5                                              flag_put_color = 0;
+ 874   5                                              flag_back = 1;
+ 875   5                                              ii = 0;
+ 876   5                                      }
+ 877   4                              }
+ 878   3      
+ 879   3                              if (color == BLUE)
+ 880   3                              {
+ 881   4                                      if (qtis_color == 16 && color != 0 && flag_put_color == 1)
+ 882   4                                      {
+ 883   5      
+ 884   5                                              flag_track = 0;
+ 885   5                                              Fast_forward(18);
+ 886   5                                              stop();
+ 887   5                                              back(30);
+ 888   5                                              turn_back();
+ 889   5                                              flag_track = 1;
+ 890   5                                              obj_count++;
+ 891   5                                              step = 0;
+ 892   5                                              flag_put_color = 0;
+ 893   5                                              flag_back = 1;
+ 894   5                                              ii = 0;
+ 895   5                                      }
+ 896   4                                      /*防止冲出地图*/
+ 897   4                                      if (qtis_color == 32 && qtis == 0 && color != 0 && flag_put_color == 1)
+ 898   4                                      {
+ 899   5      
+ 900   5                                              flag_track = 0;
+ 901   5                                              stop();
+ 902   5                                              back(30);
+ 903   5                                              turn_back();
+ 904   5                                              flag_track = 1;
+ 905   5                                              obj_count++;
+ 906   5                                              step = 0;
+ 907   5                                              flag_put_color = 0;
+ 908   5                                              flag_back = 1;
+ 909   5                                              ii = 0;
+ 910   5                                      }
+ 911   4                              }
+ 912   3      
+ 913   3                              /* 4qits */
+ 914   3                              // 黑色物块放到对应位置，flag_back置1
+ 915   3                              //  if(flag_black == 1)
+ 916   3                              //  {
+ 917   3                              //      if (step >= 45)
+ 918   3                              //      {
+ 919   3                              //              stop();
+ 920   3                              //              back(30);
+ 921   3                              //              turn_back();
+ 922   3                              //              flag_black = 0;
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 16  
 
- 923   3                              //              step = 0;
- 924   3                              //              flag_put_color = 0;
- 925   3                              //              flag_obj = 0;
- 926   3                              //              flag_back = 1;
- 927   3                              //              ii = 0;
- 928   3                              //      }
- 929   3                              //  }
- 930   3      
- 931   3                              // if(step >= 30)
- 932   3                              // {
- 933   3                              //      if (qtis == 0)
- 934   3                              //              ii++;
- 935   3                              //      if (ii > 2 && qtis == 0 && flag_black == 0)
- 936   3                              //      {
- 937   3                              //              stop();
- 938   3                              //              back(30);
- 939   3                              //              turn_back();
- 940   3                              //              obj_count++;
- 941   3                              //              step = 0;
- 942   3                              //              flag_obj = 0;
- 943   3                              //              flag_back = 1;
- 944   3                              //              ii = 0;
- 945   3                              //      }
- 946   3                              // }
- 947   3      
- 948   3                              //  if ((qtis_color == 16 || qtis_color == 32 || qtis_color == 48) && flag_put_color == 1)
- 949   3                              //  {
- 950   3                              //      stop();
- 951   3                              //      Fast_forward(15);
- 952   3                              //      back(30);
- 953   3                              //      turn_back();
- 954   3                              //      obj_count++;
- 955   3                              //      step = 0;
- 956   3                              //      flag_put_color = 0;
- 957   3                              //      flag_obj = 0;
- 958   3                              //      flag_back = 1;
- 959   3                              //      ii = 0;
- 960   3                              //  }
- 961   3                      }
- 962   2                      
- 963   2                      if(obj_count != 2)
- 964   2                      {
- 965   3                              if (qtis == 15 && flag_back == 1 && color != 0)
- 966   3                              {
- 967   4                                      flag_back = 0;
- 968   4                                      step = 0;
- 969   4                                      switch (color)
- 970   4                                      {
- 971   5                                              case YELLOW:Fast_forward(10);break;
- 972   5                                              case WHITE:Fast_forward(20);turn_left_45();break;
- 973   5                                              case RED:Fast_forward(15);turn_left_90();break;
- 974   5                                              case BLACK:Fast_forward(20);turn_left_45();turn_left_90();break;
- 975   5                                              case BLUE:Fast_forward(12);turn_back();break;
- 976   5                                              default:break;
- 977   5                                      }
- 978   4                                      flag_obj = 0;
- 979   4                                      flag_turn_r = 1;
- 980   4                                      color = 0;
- 981   4                              }
- 982   3                      }
- 983   2      
- 984   2                      if(obj_count == 2)
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 17  
+ 923   3                              //              obj_count++;
+ 924   3                              //              step = 0;
+ 925   3                              //              flag_put_color = 0;
+ 926   3                              //              flag_obj = 0;
+ 927   3                              //              flag_back = 1;
+ 928   3                              //              ii = 0;
+ 929   3                              //      }
+ 930   3                              //  }
+ 931   3      
+ 932   3                              // if(step >= 30)
+ 933   3                              // {
+ 934   3                              //      if (qtis == 0)
+ 935   3                              //              ii++;
+ 936   3                              //      if (ii > 2 && qtis == 0 && flag_black == 0)
+ 937   3                              //      {
+ 938   3                              //              stop();
+ 939   3                              //              back(30);
+ 940   3                              //              turn_back();
+ 941   3                              //              obj_count++;
+ 942   3                              //              step = 0;
+ 943   3                              //              flag_obj = 0;
+ 944   3                              //              flag_back = 1;
+ 945   3                              //              ii = 0;
+ 946   3                              //      }
+ 947   3                              // }
+ 948   3      
+ 949   3                              //  if ((qtis_color == 16 || qtis_color == 32 || qtis_color == 48) && flag_put_color == 1)
+ 950   3                              //  {
+ 951   3                              //      stop();
+ 952   3                              //      Fast_forward(15);
+ 953   3                              //      back(30);
+ 954   3                              //      turn_back();
+ 955   3                              //      obj_count++;
+ 956   3                              //      step = 0;
+ 957   3                              //      flag_put_color = 0;
+ 958   3                              //      flag_obj = 0;
+ 959   3                              //      flag_back = 1;
+ 960   3                              //      ii = 0;
+ 961   3                              //  }
+ 962   3                      }
+ 963   2                      
+ 964   2                      if(obj_count != 2)
+ 965   2                      {
+ 966   3                              if (qtis == 15 && flag_back == 1 && color != 0)
+ 967   3                              {
+ 968   4                                      flag_back = 0;
+ 969   4                                      step = 0;
+ 970   4                                      switch (color)
+ 971   4                                      {
+ 972   5                                              case YELLOW:Fast_forward(10);break;
+ 973   5                                              case WHITE:Fast_forward(20);turn_left_45();break;
+ 974   5                                              case RED:Fast_forward(15);turn_left_90();break;
+ 975   5                                              case BLACK:Fast_forward(20);turn_left_45();turn_left_90();break;
+ 976   5                                              case BLUE:Fast_forward(12);turn_back();break;
+ 977   5                                              default:break;
+ 978   5                                      }
+ 979   4                                      flag_obj = 0;
+ 980   4                                      flag_turn_r = 1;
+ 981   4                                      color = 0;
+ 982   4                              }
+ 983   3                      }
+ 984   2      
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 17  
 
- 985   2                      {
- 986   3                              flag_turn_r = 0;
- 987   3                              if (qtis == 15 && flag_back == 1 && color != 0)
- 988   3                              {
- 989   4                                      flag_back = 0;
- 990   4                                      step = 0;
- 991   4                                      switch (color)
- 992   4                                      {
- 993   5                                              case YELLOW:Fast_forward(12);turn_right_90();break;
- 994   5                                              case WHITE:Fast_forward(20);turn_right_45();break;
- 995   5                                              case RED:Fast_forward(15);break;
- 996   5                                              case BLACK:Fast_forward(18);turn_left_45();break;
- 997   5                                              case BLUE:Fast_forward(12);turn_left_90();break;
- 998   5                                              default:break;
- 999   5                                      }
-1000   4                                      color = 0;
-1001   4                              }
-1002   3                      }
-1003   2      
-1004   2                      if(obj_count == 2 && step > 170 && color == 0)
-1005   2                      {
-1006   3                              step = 0;
-1007   3                              stop();
-1008   3                              break;
-1009   3                      }
-1010   2              }
-1011   1              while(1)
-1012   1              {
-1013   2                      stop();
-1014   2              }
-1015   1      }
-1016          
-1017          void tracking(void)
-1018          {
-1019   1              P0 = 0xff;              //检测黑线                                                                                                                   
-1020   1              qtis = P0 & 0x0f;       //读取4个巡线传感器的值
-1021   1              qtis_color = P0 & 0x30;         //两个qti放物块
-1022   1              Fast_forward(1);//前进一小步
-1023   1              switch(qtis)    //按照4个巡线传感器的值执行移动指令，巡线
-1024   1              {
-1025   2                      case 1:step++;turn(1550,1550);break;      //大幅向右转
-1026   2                      case 2:step++;break;     
-1027   2                      case 3:step++;turn(1540,1500);break;      //小幅向右转
-1028   2                      case 8:step++;turn(1450,1450);break;      //大幅向左转
-1029   2                      case 4:step++;break;
-1030   2                      case 12:step++;turn(1500,1460);break;     //小幅向左转
-1031   2                      case 5:step++;break;
-1032   2                      case 6:step++;break;
-1033   2                      case 7:step++;break;
-1034   2                      case 10:step++;break;
-1035   2                      case 13:step++;break;
-1036   2                      case 14:step++;break;
-1037   2                      case 15:Fast_forward(6);break;    //向前2小步                       
-1038   2              }
-1039   1      }
+ 985   2                      if(obj_count == 2)
+ 986   2                      {
+ 987   3                              flag_turn_r = 0;
+ 988   3                              if (qtis == 15 && flag_back == 1 && color != 0)
+ 989   3                              {
+ 990   4                                      flag_back = 0;
+ 991   4                                      step = 0;
+ 992   4                                      switch (color)
+ 993   4                                      {
+ 994   5                                              case YELLOW:Fast_forward(12);turn_right_90();break;
+ 995   5                                              case WHITE:Fast_forward(20);turn_right_45();break;
+ 996   5                                              case RED:Fast_forward(15);break;
+ 997   5                                              case BLACK:Fast_forward(18);turn_left_45();break;
+ 998   5                                              case BLUE:Fast_forward(12);turn_left_90();break;
+ 999   5                                              default:break;
+1000   5                                      }
+1001   4                                      color = 0;
+1002   4                              }
+1003   3                      }
+1004   2      
+1005   2                      if(obj_count == 2 && step > 170 && color == 0)
+1006   2                      {
+1007   3                              step = 0;
+1008   3                              stop();
+1009   3                              break;
+1010   3                      }
+1011   2              }
+1012   1              while(1)
+1013   1              {
+1014   2                      stop();
+1015   2              }
+1016   1      }
+*** WARNING C280 IN LINE 24 OF src\main.c: 'k': unreferenced local variable
+1017          
+1018          void tracking(void)
+1019          {
+1020   1              P0 = 0xff;              //检测黑线                                                                                                                   
+1021   1              qtis = P0 & 0x0f;       //读取4个巡线传感器的值
+1022   1              qtis_color = P0 & 0x30;         //两个qti放物块
+1023   1              Fast_forward(1);//前进一小步
+1024   1              switch(qtis)    //按照4个巡线传感器的值执行移动指令，巡线
+1025   1              {
+1026   2                      case 1:step++;turn(1550,1550);break;      //大幅向右转
+1027   2                      case 2:step++;break;     
+1028   2                      case 3:step++;turn(1540,1500);break;      //小幅向右转
+1029   2                      case 8:step++;turn(1450,1450);break;      //大幅向左转
+1030   2                      case 4:step++;break;
+1031   2                      case 12:step++;turn(1500,1460);break;     //小幅向左转
+1032   2                      case 5:step++;break;
+1033   2                      case 6:step++;break;
+1034   2                      case 7:step++;break;
+1035   2                      case 10:step++;break;
+1036   2                      case 13:step++;break;
+1037   2                      case 14:step++;break;
+1038   2                      case 15:Fast_forward(6);break;    //向前2小步                       
+1039   2              }
+1040   1      }
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =   4102    ----
+   CODE SIZE        =   3981    ----
    CONSTANT SIZE    =   ----    ----
+C51 COMPILER V9.54   MAIN                                                                  11/08/2025 09:51:53 PAGE 18  
+
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----
-C51 COMPILER V9.54   MAIN                                                                  11/07/2025 21:03:05 PAGE 18  
-
    DATA SIZE        =     30      13
    IDATA SIZE       =   ----    ----
    BIT SIZE         =   ----    ----
 END OF MODULE INFORMATION.
 
 
-C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
+C51 COMPILATION COMPLETE.  1 WARNING(S),  0 ERROR(S)

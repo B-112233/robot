@@ -23,7 +23,7 @@ void Fast_forward(unsigned char a)	//����ǰ��
 	for(i=0;i<a;i++)		   
 	{
 		right_moter=1;
-		delay_nus(1439);
+		delay_nus(1442);
 		right_moter=0;
 
 		left_moter=1;
